@@ -47,10 +47,13 @@ jobs:
                  --maxfail=1 --tb=short
 
   validators:
-    name: Validatoren (Revenue + TV)
+    # WC-Port 2026-07: der MLB-Revenue-Validator passt nicht mehr zum FIFA-Schema
+    # von teams.json — Validator ist jetzt die kanonische Zahlen-Gegenprobe
+    # (exakter Solver, muss identisch zur Dashboard-Headline rechnen).
+    name: Validatoren (Kanonische Zahlen, compare_vs_fifa)
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     needs: fast-tests
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +66,7 @@ jobs:
           pip install -r requirements.txt
       - env:
           PYTHONPATH: ${{ github.workspace }}
-        run: python -m tools.validate_revenue_model
+        run: python -m tools.compare_vs_fifa
 
   nightly-slow:
     name: Nightly — volle Suite inkl. slow (CP-SAT/HAP/Pareto/SA-Garantien)

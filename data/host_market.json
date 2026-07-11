@@ -1,0 +1,23 @@
+{
+  "_was": "Markt-/Reichweiten-Größe je Gastgeberstadt für die 'markt'-Zielachse (cap=4-Modus).",
+  "_quelle": "US-Städte: Nielsen 2024/25 DMA-Rang (real, en.wikipedia 'List of United States television markets'). market_index = Metropolregion-Größe (Mio. Einwohner, gerundet, Wikipedia) als konsistenter Audience-Proxy über US/MX/CA — exakte länderübergreifende TV-Haushaltszahlen sind nicht verlässlich vergleichbar verfügbar.",
+  "_ehrlich": "Der 'markt'-Wert eines BASISLAGERS ist ein Standort-/Kommerz-Proxy, KEINE belastbare Fan/Broadcast-Reichweite (Spiele finden an den festen Spielorten statt). Unter cap=3 ist markt ohnehin konstant.",
+  "cities": {
+    "NYNJ": {"metro_mio": 19.6, "us_dma_rank": 1},
+    "LAX":  {"metro_mio": 12.8, "us_dma_rank": 2},
+    "DAL":  {"metro_mio": 7.9,  "us_dma_rank": 4},
+    "HOU":  {"metro_mio": 7.1,  "us_dma_rank": 6},
+    "PHL":  {"metro_mio": 6.2,  "us_dma_rank": 5},
+    "ATL":  {"metro_mio": 6.1,  "us_dma_rank": 7},
+    "MIA":  {"metro_mio": 6.1,  "us_dma_rank": 18},
+    "BOS":  {"metro_mio": 4.9,  "us_dma_rank": 9},
+    "SFO":  {"metro_mio": 4.6,  "us_dma_rank": 10},
+    "SEA":  {"metro_mio": 4.0,  "us_dma_rank": 13},
+    "KAN":  {"metro_mio": 2.2,  "us_dma_rank": 33},
+    "MEX":  {"metro_mio": 21.8, "us_dma_rank": null},
+    "GDL":  {"metro_mio": 5.3,  "us_dma_rank": null},
+    "MTY":  {"metro_mio": 5.3,  "us_dma_rank": null},
+    "TOR":  {"metro_mio": 6.4,  "us_dma_rank": null},
+    "VAN":  {"metro_mio": 2.6,  "us_dma_rank": null}
+  }
+}

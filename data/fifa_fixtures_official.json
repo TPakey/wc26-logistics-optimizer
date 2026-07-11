@@ -1,0 +1,912 @@
+{
+  "_source": "Gruppen-Daten/Paarungen & K.o.-Slot-Struktur REAL (FIFA/Wikipedia); Gruppen-Venues REAL (ESPN-Spielplan, Browser-gerendert, 2026-06); K.o.-Venues REAL für HF/Platz3/Finale, übrige offen.",
+  "_venue_ids": "host_cities.json-IDs; null = noch offiziell einzusetzen",
+  "group": [
+    {
+      "match": 1,
+      "group": "A",
+      "matchday": 1,
+      "date": "2026-06-11",
+      "home_slot": "A1",
+      "away_slot": "A2",
+      "venue": "MEX"
+    },
+    {
+      "match": 2,
+      "group": "A",
+      "matchday": 1,
+      "date": "2026-06-11",
+      "home_slot": "A3",
+      "away_slot": "A4",
+      "venue": "GDL"
+    },
+    {
+      "match": 3,
+      "group": "A",
+      "matchday": 2,
+      "date": "2026-06-18",
+      "home_slot": "A1",
+      "away_slot": "A3",
+      "venue": "GDL"
+    },
+    {
+      "match": 4,
+      "group": "A",
+      "matchday": 2,
+      "date": "2026-06-18",
+      "home_slot": "A4",
+      "away_slot": "A2",
+      "venue": "ATL"
+    },
+    {
+      "match": 5,
+      "group": "A",
+      "matchday": 3,
+      "date": "2026-06-24",
+      "home_slot": "A4",
+      "away_slot": "A1",
+      "venue": "MEX"
+    },
+    {
+      "match": 6,
+      "group": "A",
+      "matchday": 3,
+      "date": "2026-06-24",
+      "home_slot": "A2",
+      "away_slot": "A3",
+      "venue": "MTY"
+    },
+    {
+      "match": 7,
+      "group": "B",
+      "matchday": 1,
+      "date": "2026-06-12",
+      "home_slot": "B1",
+      "away_slot": "B2",
+      "venue": "TOR"
+    },
+    {
+      "match": 8,
+      "group": "B",
+      "matchday": 1,
+      "date": "2026-06-12",
+      "home_slot": "B3",
+      "away_slot": "B4",
+      "venue": "SFO"
+    },
+    {
+      "match": 9,
+      "group": "B",
+      "matchday": 2,
+      "date": "2026-06-18",
+      "home_slot": "B1",
+      "away_slot": "B3",
+      "venue": "VAN"
+    },
+    {
+      "match": 10,
+      "group": "B",
+      "matchday": 2,
+      "date": "2026-06-18",
+      "home_slot": "B4",
+      "away_slot": "B2",
+      "venue": "LAX"
+    },
+    {
+      "match": 11,
+      "group": "B",
+      "matchday": 3,
+      "date": "2026-06-24",
+      "home_slot": "B4",
+      "away_slot": "B1",
+      "venue": "VAN"
+    },
+    {
+      "match": 12,
+      "group": "B",
+      "matchday": 3,
+      "date": "2026-06-24",
+      "home_slot": "B2",
+      "away_slot": "B3",
+      "venue": "SEA"
+    },
+    {
+      "match": 13,
+      "group": "C",
+      "matchday": 1,
+      "date": "2026-06-13",
+      "home_slot": "C1",
+      "away_slot": "C2",
+      "venue": "NYNJ"
+    },
+    {
+      "match": 14,
+      "group": "C",
+      "matchday": 1,
+      "date": "2026-06-13",
+      "home_slot": "C3",
+      "away_slot": "C4",
+      "venue": "BOS"
+    },
+    {
+      "match": 15,
+      "group": "C",
+      "matchday": 2,
+      "date": "2026-06-19",
+      "home_slot": "C1",
+      "away_slot": "C3",
+      "venue": "PHL"
+    },
+    {
+      "match": 16,
+      "group": "C",
+      "matchday": 2,
+      "date": "2026-06-19",
+      "home_slot": "C4",
+      "away_slot": "C2",
+      "venue": "BOS"
+    },
+    {
+      "match": 17,
+      "group": "C",
+      "matchday": 3,
+      "date": "2026-06-24",
+      "home_slot": "C4",
+      "away_slot": "C1",
+      "venue": "MIA"
+    },
+    {
+      "match": 18,
+      "group": "C",
+      "matchday": 3,
+      "date": "2026-06-24",
+      "home_slot": "C2",
+      "away_slot": "C3",
+      "venue": "ATL"
+    },
+    {
+      "match": 19,
+      "group": "D",
+      "matchday": 1,
+      "date": "2026-06-12",
+      "home_slot": "D1",
+      "away_slot": "D2",
+      "venue": "LAX"
+    },
+    {
+      "match": 20,
+      "group": "D",
+      "matchday": 1,
+      "date": "2026-06-12",
+      "home_slot": "D3",
+      "away_slot": "D4",
+      "venue": "VAN"
+    },
+    {
+      "match": 21,
+      "group": "D",
+      "matchday": 2,
+      "date": "2026-06-19",
+      "home_slot": "D1",
+      "away_slot": "D3",
+      "venue": "SEA"
+    },
+    {
+      "match": 22,
+      "group": "D",
+      "matchday": 2,
+      "date": "2026-06-19",
+      "home_slot": "D4",
+      "away_slot": "D2",
+      "venue": "SFO"
+    },
+    {
+      "match": 23,
+      "group": "D",
+      "matchday": 3,
+      "date": "2026-06-25",
+      "home_slot": "D4",
+      "away_slot": "D1",
+      "venue": "LAX"
+    },
+    {
+      "match": 24,
+      "group": "D",
+      "matchday": 3,
+      "date": "2026-06-25",
+      "home_slot": "D2",
+      "away_slot": "D3",
+      "venue": "SFO"
+    },
+    {
+      "match": 25,
+      "group": "E",
+      "matchday": 1,
+      "date": "2026-06-14",
+      "home_slot": "E1",
+      "away_slot": "E2",
+      "venue": "HOU"
+    },
+    {
+      "match": 26,
+      "group": "E",
+      "matchday": 1,
+      "date": "2026-06-14",
+      "home_slot": "E3",
+      "away_slot": "E4",
+      "venue": "PHL"
+    },
+    {
+      "match": 27,
+      "group": "E",
+      "matchday": 2,
+      "date": "2026-06-20",
+      "home_slot": "E1",
+      "away_slot": "E3",
+      "venue": "TOR"
+    },
+    {
+      "match": 28,
+      "group": "E",
+      "matchday": 2,
+      "date": "2026-06-20",
+      "home_slot": "E4",
+      "away_slot": "E2",
+      "venue": "KAN"
+    },
+    {
+      "match": 29,
+      "group": "E",
+      "matchday": 3,
+      "date": "2026-06-25",
+      "home_slot": "E4",
+      "away_slot": "E1",
+      "venue": "NYNJ"
+    },
+    {
+      "match": 30,
+      "group": "E",
+      "matchday": 3,
+      "date": "2026-06-25",
+      "home_slot": "E2",
+      "away_slot": "E3",
+      "venue": "PHL"
+    },
+    {
+      "match": 31,
+      "group": "F",
+      "matchday": 1,
+      "date": "2026-06-14",
+      "home_slot": "F1",
+      "away_slot": "F2",
+      "venue": "DAL"
+    },
+    {
+      "match": 32,
+      "group": "F",
+      "matchday": 1,
+      "date": "2026-06-14",
+      "home_slot": "F3",
+      "away_slot": "F4",
+      "venue": "MTY"
+    },
+    {
+      "match": 33,
+      "group": "F",
+      "matchday": 2,
+      "date": "2026-06-20",
+      "home_slot": "F1",
+      "away_slot": "F3",
+      "venue": "HOU"
+    },
+    {
+      "match": 34,
+      "group": "F",
+      "matchday": 2,
+      "date": "2026-06-20",
+      "home_slot": "F4",
+      "away_slot": "F2",
+      "venue": "MTY"
+    },
+    {
+      "match": 35,
+      "group": "F",
+      "matchday": 3,
+      "date": "2026-06-25",
+      "home_slot": "F4",
+      "away_slot": "F1",
+      "venue": "KAN"
+    },
+    {
+      "match": 36,
+      "group": "F",
+      "matchday": 3,
+      "date": "2026-06-25",
+      "home_slot": "F2",
+      "away_slot": "F3",
+      "venue": "DAL"
+    },
+    {
+      "match": 37,
+      "group": "G",
+      "matchday": 1,
+      "date": "2026-06-15",
+      "home_slot": "G1",
+      "away_slot": "G2",
+      "venue": "SEA"
+    },
+    {
+      "match": 38,
+      "group": "G",
+      "matchday": 1,
+      "date": "2026-06-15",
+      "home_slot": "G3",
+      "away_slot": "G4",
+      "venue": "LAX"
+    },
+    {
+      "match": 39,
+      "group": "G",
+      "matchday": 2,
+      "date": "2026-06-21",
+      "home_slot": "G1",
+      "away_slot": "G3",
+      "venue": "LAX"
+    },
+    {
+      "match": 40,
+      "group": "G",
+      "matchday": 2,
+      "date": "2026-06-21",
+      "home_slot": "G4",
+      "away_slot": "G2",
+      "venue": "VAN"
+    },
+    {
+      "match": 41,
+      "group": "G",
+      "matchday": 3,
+      "date": "2026-06-26",
+      "home_slot": "G4",
+      "away_slot": "G1",
+      "venue": "VAN"
+    },
+    {
+      "match": 42,
+      "group": "G",
+      "matchday": 3,
+      "date": "2026-06-26",
+      "home_slot": "G2",
+      "away_slot": "G3",
+      "venue": "SEA"
+    },
+    {
+      "match": 43,
+      "group": "H",
+      "matchday": 1,
+      "date": "2026-06-15",
+      "home_slot": "H1",
+      "away_slot": "H2",
+      "venue": "ATL"
+    },
+    {
+      "match": 44,
+      "group": "H",
+      "matchday": 1,
+      "date": "2026-06-15",
+      "home_slot": "H3",
+      "away_slot": "H4",
+      "venue": "MIA"
+    },
+    {
+      "match": 45,
+      "group": "H",
+      "matchday": 2,
+      "date": "2026-06-21",
+      "home_slot": "H1",
+      "away_slot": "H3",
+      "venue": "ATL"
+    },
+    {
+      "match": 46,
+      "group": "H",
+      "matchday": 2,
+      "date": "2026-06-21",
+      "home_slot": "H4",
+      "away_slot": "H2",
+      "venue": "MIA"
+    },
+    {
+      "match": 47,
+      "group": "H",
+      "matchday": 3,
+      "date": "2026-06-26",
+      "home_slot": "H4",
+      "away_slot": "H1",
+      "venue": "GDL"
+    },
+    {
+      "match": 48,
+      "group": "H",
+      "matchday": 3,
+      "date": "2026-06-26",
+      "home_slot": "H2",
+      "away_slot": "H3",
+      "venue": "HOU"
+    },
+    {
+      "match": 49,
+      "group": "I",
+      "matchday": 1,
+      "date": "2026-06-16",
+      "home_slot": "I1",
+      "away_slot": "I2",
+      "venue": "NYNJ"
+    },
+    {
+      "match": 50,
+      "group": "I",
+      "matchday": 1,
+      "date": "2026-06-16",
+      "home_slot": "I3",
+      "away_slot": "I4",
+      "venue": "BOS"
+    },
+    {
+      "match": 51,
+      "group": "I",
+      "matchday": 2,
+      "date": "2026-06-22",
+      "home_slot": "I1",
+      "away_slot": "I3",
+      "venue": "PHL"
+    },
+    {
+      "match": 52,
+      "group": "I",
+      "matchday": 2,
+      "date": "2026-06-22",
+      "home_slot": "I4",
+      "away_slot": "I2",
+      "venue": "NYNJ"
+    },
+    {
+      "match": 53,
+      "group": "I",
+      "matchday": 3,
+      "date": "2026-06-26",
+      "home_slot": "I4",
+      "away_slot": "I1",
+      "venue": "BOS"
+    },
+    {
+      "match": 54,
+      "group": "I",
+      "matchday": 3,
+      "date": "2026-06-26",
+      "home_slot": "I2",
+      "away_slot": "I3",
+      "venue": "TOR"
+    },
+    {
+      "match": 55,
+      "group": "J",
+      "matchday": 1,
+      "date": "2026-06-16",
+      "home_slot": "J1",
+      "away_slot": "J2",
+      "venue": "KAN"
+    },
+    {
+      "match": 56,
+      "group": "J",
+      "matchday": 1,
+      "date": "2026-06-16",
+      "home_slot": "J3",
+      "away_slot": "J4",
+      "venue": "SFO"
+    },
+    {
+      "match": 57,
+      "group": "J",
+      "matchday": 2,
+      "date": "2026-06-22",
+      "home_slot": "J1",
+      "away_slot": "J3",
+      "venue": "DAL"
+    },
+    {
+      "match": 58,
+      "group": "J",
+      "matchday": 2,
+      "date": "2026-06-22",
+      "home_slot": "J4",
+      "away_slot": "J2",
+      "venue": "SFO"
+    },
+    {
+      "match": 59,
+      "group": "J",
+      "matchday": 3,
+      "date": "2026-06-27",
+      "home_slot": "J4",
+      "away_slot": "J1",
+      "venue": "DAL"
+    },
+    {
+      "match": 60,
+      "group": "J",
+      "matchday": 3,
+      "date": "2026-06-27",
+      "home_slot": "J2",
+      "away_slot": "J3",
+      "venue": "KAN"
+    },
+    {
+      "match": 61,
+      "group": "K",
+      "matchday": 1,
+      "date": "2026-06-17",
+      "home_slot": "K1",
+      "away_slot": "K2",
+      "venue": "HOU"
+    },
+    {
+      "match": 62,
+      "group": "K",
+      "matchday": 1,
+      "date": "2026-06-17",
+      "home_slot": "K3",
+      "away_slot": "K4",
+      "venue": "MEX"
+    },
+    {
+      "match": 63,
+      "group": "K",
+      "matchday": 2,
+      "date": "2026-06-23",
+      "home_slot": "K1",
+      "away_slot": "K3",
+      "venue": "HOU"
+    },
+    {
+      "match": 64,
+      "group": "K",
+      "matchday": 2,
+      "date": "2026-06-23",
+      "home_slot": "K4",
+      "away_slot": "K2",
+      "venue": "GDL"
+    },
+    {
+      "match": 65,
+      "group": "K",
+      "matchday": 3,
+      "date": "2026-06-27",
+      "home_slot": "K4",
+      "away_slot": "K1",
+      "venue": "MIA"
+    },
+    {
+      "match": 66,
+      "group": "K",
+      "matchday": 3,
+      "date": "2026-06-27",
+      "home_slot": "K2",
+      "away_slot": "K3",
+      "venue": "ATL"
+    },
+    {
+      "match": 67,
+      "group": "L",
+      "matchday": 1,
+      "date": "2026-06-17",
+      "home_slot": "L1",
+      "away_slot": "L2",
+      "venue": "DAL"
+    },
+    {
+      "match": 68,
+      "group": "L",
+      "matchday": 1,
+      "date": "2026-06-17",
+      "home_slot": "L3",
+      "away_slot": "L4",
+      "venue": "TOR"
+    },
+    {
+      "match": 69,
+      "group": "L",
+      "matchday": 2,
+      "date": "2026-06-23",
+      "home_slot": "L1",
+      "away_slot": "L3",
+      "venue": "BOS"
+    },
+    {
+      "match": 70,
+      "group": "L",
+      "matchday": 2,
+      "date": "2026-06-23",
+      "home_slot": "L4",
+      "away_slot": "L2",
+      "venue": "TOR"
+    },
+    {
+      "match": 71,
+      "group": "L",
+      "matchday": 3,
+      "date": "2026-06-27",
+      "home_slot": "L4",
+      "away_slot": "L1",
+      "venue": "NYNJ"
+    },
+    {
+      "match": 72,
+      "group": "L",
+      "matchday": 3,
+      "date": "2026-06-27",
+      "home_slot": "L2",
+      "away_slot": "L3",
+      "venue": "PHL"
+    }
+  ],
+  "knockout": [
+    {
+      "match": 73,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "RUA",
+      "away_slot": "RUB"
+    },
+    {
+      "match": 74,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WE",
+      "away_slot": "3rd[ABCDF]"
+    },
+    {
+      "match": 75,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WF",
+      "away_slot": "RUC"
+    },
+    {
+      "match": 76,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WC",
+      "away_slot": "RUF"
+    },
+    {
+      "match": 77,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WI",
+      "away_slot": "3rd[CDFGH]"
+    },
+    {
+      "match": 78,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "RUE",
+      "away_slot": "RUI"
+    },
+    {
+      "match": 79,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WA",
+      "away_slot": "3rd[CEFHI]"
+    },
+    {
+      "match": 80,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WL",
+      "away_slot": "3rd[EHIJK]"
+    },
+    {
+      "match": 81,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WD",
+      "away_slot": "3rd[BEFIJ]"
+    },
+    {
+      "match": 82,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WG",
+      "away_slot": "3rd[AEHIJ]"
+    },
+    {
+      "match": 83,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "RUK",
+      "away_slot": "RUL"
+    },
+    {
+      "match": 84,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WH",
+      "away_slot": "RUJ"
+    },
+    {
+      "match": 85,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WB",
+      "away_slot": "3rd[EFGIJ]"
+    },
+    {
+      "match": 86,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WJ",
+      "away_slot": "RUH"
+    },
+    {
+      "match": 87,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "WK",
+      "away_slot": "3rd[DEIJL]"
+    },
+    {
+      "match": 88,
+      "round": "R32",
+      "date": null,
+      "venue": null,
+      "home_slot": "RUD",
+      "away_slot": "RUG"
+    },
+    {
+      "match": 89,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W74",
+      "away_slot": "W77"
+    },
+    {
+      "match": 90,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W73",
+      "away_slot": "W75"
+    },
+    {
+      "match": 91,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W76",
+      "away_slot": "W78"
+    },
+    {
+      "match": 92,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W79",
+      "away_slot": "W80"
+    },
+    {
+      "match": 93,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W83",
+      "away_slot": "W84"
+    },
+    {
+      "match": 94,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W81",
+      "away_slot": "W82"
+    },
+    {
+      "match": 95,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W86",
+      "away_slot": "W88"
+    },
+    {
+      "match": 96,
+      "round": "R16",
+      "date": null,
+      "venue": null,
+      "home_slot": "W85",
+      "away_slot": "W87"
+    },
+    {
+      "match": 97,
+      "round": "QF",
+      "date": null,
+      "venue": null,
+      "home_slot": "W89",
+      "away_slot": "W90"
+    },
+    {
+      "match": 98,
+      "round": "QF",
+      "date": null,
+      "venue": null,
+      "home_slot": "W93",
+      "away_slot": "W94"
+    },
+    {
+      "match": 99,
+      "round": "QF",
+      "date": null,
+      "venue": null,
+      "home_slot": "W91",
+      "away_slot": "W92"
+    },
+    {
+      "match": 100,
+      "round": "QF",
+      "date": null,
+      "venue": null,
+      "home_slot": "W95",
+      "away_slot": "W96"
+    },
+    {
+      "match": 101,
+      "round": "SF",
+      "date": "2026-07-14",
+      "venue": "DAL",
+      "home_slot": "W97",
+      "away_slot": "W98"
+    },
+    {
+      "match": 102,
+      "round": "SF",
+      "date": "2026-07-15",
+      "venue": "ATL",
+      "home_slot": "W99",
+      "away_slot": "W100"
+    },
+    {
+      "match": 103,
+      "round": "3RD",
+      "date": "2026-07-18",
+      "venue": "MIA",
+      "home_slot": "LM101",
+      "away_slot": "LM102"
+    },
+    {
+      "match": 104,
+      "round": "FINAL",
+      "date": "2026-07-19",
+      "venue": "NYNJ",
+      "home_slot": "W101",
+      "away_slot": "W102"
+    }
+  ]
+}

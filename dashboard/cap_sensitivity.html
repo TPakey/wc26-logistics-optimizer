@@ -1,0 +1,39 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cap-Sensitivität — Dispersion vs. Reise-km</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+ body{font-family:'Oswald','Arial Narrow',sans-serif;background:#0e0f10;color:#f4f4f4;margin:0;padding:28px}
+ h1{font-weight:700;letter-spacing:.5px;margin:0 0 4px}
+ .sub{color:#9aa0a6;margin:0 0 22px;font-size:14px}
+ .wrap{max-width:760px;margin:0 auto}
+ .note{margin-top:18px;font-size:13px;color:#c8ccd0;line-height:1.5}
+ .mint{color:#37e6b0;font-weight:700}
+ canvas{background:#161819;border-radius:10px;padding:14px}
+</style></head><body><div class="wrap">
+<h1>Dispersionsgrad gegen Reise-km</h1>
+<p class="sub">Exakter Transport-Solver · je strenger die Streuung (kleineres cap), desto teurer die Reise. cap=2: infeasibel (32 Slots < 48 Teams) — untere Grenze, nicht lösbar.</p>
+<canvas id="c" height="320"></canvas>
+<p class="note"><span class="mint">cap=3 ist die gewählte Annahme:</span> engste sinnvolle Dispersion bei
+voller Auslastung (16×3 = 48 = alle Teams, null Slack). Schärfer geht nicht (cap=2 infeasibel),
+lockerer (cap≥4) erlaubt Clustering in wenigere Städte und spart Reise-km — auf Kosten der
+realitätsnahen Streuung. cap=3 bleibt eine Annahme (keine FIFA-Zahl), jetzt aber eine durchgerechnete.</p>
+</div><script>
+const pts=[[3, 187270], [4, 168522], [5, 167562], [6, 167510]];
+const fifa=239858;
+new Chart(document.getElementById('c'),{
+ type:'line',
+ data:{labels:pts.map(p=>'cap='+p[0]),
+  datasets:[
+   {label:'optimierte Reise-km (exakt)',data:pts.map(p=>p[1]),borderColor:'#37e6b0',
+    backgroundColor:'#37e6b0',tension:.25,pointRadius:pts.map(p=>p[0]===3?8:5),
+    pointBackgroundColor:pts.map(p=>p[0]===3?'#ffffff':'#37e6b0'),borderWidth:3},
+   {label:'FIFA reale Camps',data:pts.map(()=>fifa),borderColor:'#e5544b',
+    borderDash:[6,5],pointRadius:0,borderWidth:2}
+  ]},
+ options:{scales:{
+   y:{ticks:{color:'#c8ccd0',callback:v=>v.toLocaleString()},grid:{color:'#2a2d2f'},title:{display:true,text:'Reise-km',color:'#9aa0a6'}},
+   x:{ticks:{color:'#c8ccd0'},grid:{color:'#2a2d2f'}}},
+  plugins:{legend:{labels:{color:'#f4f4f4'}}}}
+});
+</script></body></html>

@@ -1,0 +1,185 @@
+# FIFA World Cup 2026 Logistics Optimizer
+
+Ein Optimierer für die Team-Reiselogistik der WM-Gruppenphase (72 Spiele,
+16 Gastgeberstädte): welches Team residiert in welcher Camp-Stadt, sodass die
+Gesamt-Reisedistanz minimal wird, unter einer harten Kapazitätsgrenze je Stadt.
+Kanonisches Ergebnis: **187.270 km gegenüber den realen FIFA-Camps (239.858 km),
+also −22 %**, deterministisch und beweisbar optimal (exakter Transport-Solver).
+(−22 % ist die gerundete Darstellung von exakt **−21,9 %** — dieselbe Zahl, zwei
+Rundungen; die Cap-Sensitivitätstabelle im Abschnitt *Status* führt den exakten
+Wert −21,9 %, der Fließtext durchgängig die gerundete −22 %.)
+
+Das eigentliche Thema dieses Projekts ist nicht die Optimierung selbst (im Kern
+ein Transportproblem), sondern die Frage, ob man den eigenen Zahlen trauen darf.
+Der Optimierer wurde einem schonungslosen Audit unterzogen und auf dessen Befunde
+hin überarbeitet. Was dabei passiert ist, in Kurzform:
+
+- **Von den vier ursprünglichen Optimierungszielen hielt nicht alles der Prüfung
+  stand.** Eine Achse fiel ganz weg (CO2 — exakt proportional zur Distanz, eine
+  eigene CO2-Optimierung wäre identisch zur km-Minimierung; jetzt als KPI geführt).
+  Eine wurde ehrlich zurechtgerückt (die „Fan/Broadcast"-Achse maß nachweislich
+  keine Reichweite → umbenannt in `markt`, neu fundiert auf echte Metro-/Nielsen-
+  Daten und ausdrücklich als reiner Standort-Proxy benannt). Im Modell bleiben
+  **drei Ziele** (reise / markt / ops). Erst unter der gewählten Kapazität **cap=3**
+  kollabieren markt und ops zu Konstanten, sodass die **Headline ein sauberes
+  Ein-Ziel-Transportproblem** ist; die cap=4-Pareto-Front nutzt alle drei weiter.
+- **Die Headline-Zahl war zwischen Dashboard und Vergleichstool inkonsistent.**
+  Jetzt speisen sich beide aus einer einzigen kanonischen Lösung. Eine Zahl, eine
+  Wahrheit, per Test abgesichert.
+- **Die Spielort-Daten wurden gegen eine zweite, unabhängige Quelle verifiziert**
+  (ESPN und FBref): alle 72 Gruppen-Spielorte identisch, 0 Abweichungen, als Test
+  verankert.
+- **Die einzige gesetzte Annahme (max. 3 Teams pro Camp-Stadt) ist durchgerechnet,
+  nicht behauptet.** Eine Sensitivitätskurve über cap=2 bis 6 zeigt den Trade-off
+  zwischen Dispersion und Reise-km offen.
+- **Bewusst nicht gebaut:** Branch-and-Price (das Problem ist polynomiell exakt
+  lösbar, ein schweres Verfahren wäre Theater), Reisezeit-Constraints (bei 4 Tagen
+  Spielabstand nie bindend), erfundene Hotel/Security-Daten in den Ops-Dossiers.
+  Lieber ehrlich weglassen als beeindruckend faken.
+
+Jeder Fix wurde verifiziert: unabhängige Nachrechnung, Schritt-für-Schritt-Vergleich
+des schnellen Optimierers gegen die Vollberechnung, Mutationsproben für die
+kritischen neuen Tests. Die volle Audit- und Remediation-Spur steht in
+`docs/AUDIT_2026-06-26.md` und `docs/REMEDIATION_2026-06-26.md`.
+
+---
+
+KI-gestützter Logistik-Optimierer für die FIFA-Weltmeisterschaft 2026 (USA · Kanada · Mexiko, 48 Teams, 16 Gastgeberstädte, 104 Spiele vom 11. Juni bis 19. Juli 2026).
+
+Anders als beim MLB-Projekt ist der **Match-Spielplan durch die FIFA fest vorgegeben** — optimiert wird daher die **Team-Logistik um diesen festen Plan herum**: vor allem die **Basislager-Zuordnung** (welches Team residiert in welcher Gastgeberstadt) und die daraus folgenden Reiserouten zu den Spielorten. Bewertet wird über **drei Zielgrößen** und konfigurierbare Tradeoff-Profile, unter **einer harten Kapazitäts-Constraint** (max. Teams je Camp-Stadt, `cap`; siehe Status).
+
+## Was das Tool tut
+
+Jedes der 48 Teams spielt drei Gruppenspiele an festgelegten Spielorten. Das Tool wählt je Team ein Basislager (eine der 16 Gastgeberstädte) so, dass über alle Teams hinweg drei Ziele gegeneinander abgewogen werden:
+
+- **Reiselogistik** — Gesamt-Flugdistanz aller Mannschaften + Jetlag (Zeitzonen-Hops), Charter-Modell aus dem MLB-Projekt (700 km/h, 3 h Boden-Overhead, 0,5 h Jetlag-Aufschlag/Zone)
+- **Markt-Standort** — Präferenz für Basislager in großen Gastgeber-Märkten (Proxy: Metropolregion-Größe der Camp-Stadt, US zusätzlich Nielsen-DMA-belegt; `data/host_market.json`). *Ehrlich:* das ist eine reine Standort-Präferenz, **keine** belastbare Fan-/Broadcast-Reichweite. Nur im cap=4-Modus wirksam (unter cap=3 konstant).
+- **Volunteer/Ops** — Vermeidung von Überkonzentration mehrerer Teams in einer Stadt (Sicherheits-/Hotel-/Personal-Last)
+
+**Als KPI (nicht optimiert):** CO2 (10 kg/km Charter) und Reisekosten (30 USD/km). CO2 ist exakt proportional zur Reise-km und daher **keine eigenständige Optimierungsachse** (würde sonst nur die km-Minimierung verdoppeln).
+
+## Schnellstart
+
+```bash
+pip install -r requirements.txt
+
+# Spielplan aus der offiziellen FIFA-Fixture-Liste importieren (ersetzt match_schedule.json):
+python -m tools.import_fifa_fixtures
+#   Quelle: data/fifa_fixtures_official.json (Slot-Format). Aktueller Datenstand:
+#   ALLE 72 Gruppen-Spielorte offiziell, 0 Fallback (verifiziert per Test).
+#   Der Importer hat einen Cluster-Fallback NUR für den Fall fehlender Venues
+#   (venue=null) — er greift im jetzigen Datensatz nicht.
+
+# Basislager-Optimierung (Balanced-Profil):
+python -m src.wc.main --profile balanced --iterations 20000 --out output/wc/balanced.json
+
+# Alle Profile vergleichen:
+python -m src.wc.main --compare-all
+
+# Pareto-Front über die 3 Zielgrößen (schreibt output/wc/pareto.json):
+python -m src.wc.main --pareto --iterations 8000 --n-interior 8
+
+# Interaktives Dashboard bauen (eigenständige HTML, liest pareto.json):
+python dashboard/build_wc_dashboard.py   # -> dashboard/wc_dashboard.html im Browser öffnen
+
+# Nur Baseline (Basislager = Spielort des 1. Gruppenspiels) bewerten:
+python -m src.wc.main --baseline --profile balanced
+```
+
+Profile: `balanced`, `team_health`, `markt_first`, `ops_light` (siehe `src/wc/profiles.py`).
+
+## Architektur (WC-Kern)
+
+```
+FIFA World Cup 2026 Logistics Optimizer/
+├── data/
+│   ├── host_cities.json     16 Gastgeberstädte + Stadien + Kapazität + Koordinaten + Timezone + Region
+│   ├── teams.json           48 Teams + Gruppen (A–L) + Konföderation + Gastgeber-Flag
+│   ├── fifa_fixtures_official.json  Offizielle Fixture-Liste (Slot-Format) — Quelle für den Importer
+│   └── match_schedule.json  104 Spiele (72 Gruppe + 32 K.o.); erzeugt von tools/import_fifa_fixtures.py
+├── src/wc/                  WC-Kern (portiert aus dem MLB-Hauptpfad)
+│   ├── geo.py               Haversine + Charter-Flugmodell + CO2/Kosten + DST-Zeitzonen
+│   ├── loader.py            Lädt Städte/Teams/Spielplan, mappt Team -> Spielorte
+│   ├── travel.py            Reise je Team gegeben Basislager (Round-Trip / Chained)
+│   ├── scoring.py           3 Zielgrößen (reise/markt/ops) + CO2/Kosten als KPI
+│   ├── canonical.py         kanonische Lösung (best-of-8) — eine Wahrheit f. Dashboard+compare
+│   ├── profiles.py          Tradeoff-Profile + gewichtete Zielfunktion
+│   ├── optimizer.py         Simulated Annealing über Basislager-Zuordnungen
+│   └── main.py              CLI-Einstiegspunkt
+├── tools/build_wc_schedule.py  Spielplan-Generator (Provenienz dokumentiert)
+├── tests/test_wc_core.py    Smoke-/Invarianten-/Determinismus-Tests (6, grün)
+└── docs/HANDOVER_WC_PORT.md Modul-Landkarte MLB -> WC + Sprint-Plan für den 1:1-Vollport
+```
+
+## Datenquellen & Provenienz
+
+- **Gastgeberstädte, Stadien, Kapazitäten, Regionen**: FIFA / Wikipedia „2026 FIFA World Cup" (Stand 2026-06).
+- **Teams & Gruppen**: FIFA-Finalauslosung vom 5. Dez. 2025 (Gruppen A–L).
+- **Spielplan**: Matchday-Daten, Paarungen **und alle 72 Gruppen-Spielorte real** (offizieller FIFA-Spielplan via ESPN, Stand 2026-06), importiert über `tools/import_fifa_fixtures.py`. **Unabhängig gegengeprüft** gegen eine zweite Quelle (FBref, abgerufen 2026-06-27): **72/72 Spielorte identisch**, 0 Abweichungen — als reproduzierbarer Test verankert (`tests_wc`, Referenz `data/venue_crosscheck_fbref.json`). K.o.-Slot-Struktur real; einige K.o.-Venues noch offen (für das Reisemodell der Gruppenphase irrelevant).
+
+## Status / Port-Fortschritt
+
+**Kanonische Headline-Zahl (eine Wahrheit, beweisbar optimal):** Gruppenphase,
+kanonische Lösung (`balanced`, **harte Kapazität cap=3**, **exakt** via min-cost-
+Transport, `src/wc/canonical.py`+`exact.py`): **187.270 km** gegenüber den realen
+FIFA-Camps **239.858 km** → **−22 %** (naive Baseline „Camp = 1. Spielort": 211.485 km).
+Dashboard-Headline und `tools/compare_vs_fifa` speisen sich aus genau dieser
+Funktion und zeigen denselben Wert (verifiziert). CO2 (KPI, Faktor 10 kg/km):
+1.873 t vs 2.399 t.
+
+**Die ehrliche Zahl wurde über mehrere Schritte realistischer (jeweils nach unten):**
+- **−30 %** (früheste Fassung) — Artefakt: km zählte **doppelt** (`reise` + kollineares `nachhaltigkeit`=CO2).
+- **−30 %** (167.510 km, exakt, **kein Cap**) — theoretisches Reise-Optimum, wenn Teams frei clustern dürften (mit den korrigierten Modellannahmen).
+- **−22 %** (187.270 km, **cap=3**, exakt) — nach harter Dispersions-Constraint **und** Local-Transfer-Sockel. **Die Dispersion kostet +19.760 km (+11,8 %)** ggü. dem unbeschränkten Optimum. Das ist die belastbarste Zahl.
+
+**Harte Constraint:** Je Camp-Stadt **max. `cap` Teams**, hart durchgesetzt
+(eine verletzende Lösung wird nie betreten/zurückgegeben). **Default cap=3** (= 48 Teams/16 Städte;
+am nächsten an der realen FIFA-Dispersion). `cap` ist eine **Annahme** (keine offizielle FIFA-Zahl) —
+aber eine **durchgerechnete** (`python -m tools.cap_sensitivity`, Tabelle/Kurve unten):
+
+| cap | km | vs FIFA | Slack | naive Baseline gültig? | Mehrziel |
+|---:|---:|---:|---:|---|---|
+| 2 | **infeasibel** (32 Slots < 48 Teams) | — | −16 | — | — |
+| **3** (gewählt) | **187.270** | **−21,9 %** | 0 | nein | kollabiert (markt/ops konstant) |
+| 4 | 168.522 | −29,7 % | 16 | ja | aktiv |
+| 5 | 167.562 | −30,1 % | 32 | ja | aktiv |
+| 6 | 167.510 | −30,2 % | 48 | ja | aktiv |
+
+**cap=3 ist die engste sinnvolle Dispersion bei voller Auslastung** (16×3 = 48 = alle Teams, null Slack):
+schärfer geht nicht (cap=2 infeasibel), lockerer (cap≥4) erlaubt Clustering und spart Reise-km — aber auf
+Kosten der realitätsnahen Streuung (und schaltet das Mehrziel erst wieder frei). Der Sprung cap=4→6 bringt
+fast nichts mehr (−0,6 %): das Reise-Optimum ist faktisch bei cap=4 erreicht, die Dispersion bei cap=3 kostet
+gemessen **+19.760 km (+11,8 %)** ggü. dem freien Optimum. Bleibt eine Annahme — jetzt aber mit Trade-off-Kurve
+belegt (Chart `dashboard/cap_sensitivity.html`, Daten `output/wc/cap_sensitivity.json`, verifiziert in `tests_wc`).
+- Bei **cap=3** ist jede Stadt exakt voll → `markt`/`ops` werden **konstant** → das Problem ist
+  effektiv **single-objective** „minimiere Reise bei exakt 3 Camps/Stadt" und **in Polynomialzeit
+  EXAKT lösbar** (Transport-Problem, `src/wc/exact.py`). Daher ist die Headline **beweisbar optimal**,
+  nicht heuristisch — ein schweres Branch-and-Price ist hier unnötig. Der SA (allgemeine Engine für
+  cap=4/What-if) wird gegen den Exaktwert verifiziert.
+- **cap=4** als Modus erhalten (markt/ops variieren → echte Mehrziel-Pareto-Front; der Dashboard-
+  Explorer nutzt cap=4, die Headline bleibt cap=3).
+- **Reisezeit-Machbarkeit/Ruhetage bewusst NICHT gebaut:** min. Spielabstand 4 Tage ≫ ~10 h Reise →
+  der Constraint würde nie binden (Schein-Constraint). Datenbeleg in `docs/REMEDIATION_2026-06-26.md`.
+- **Baseline-Gültigkeit unter cap=3:** FIFA-Camps gültig (max 1 Team/Ort); **naive Baseline ungültig** (max 4).
+
+**Modell-Verfeinerungen (Audit-Erweiterung):**
+- **Local-Transfer-Sockel** (~50 km Round-Trip/Spiel, Annahme): auch bei Basislager=Spielort-Stadt
+  entsteht Bodentransfer → der frühere 0-km-Vorteil ist behoben (er bleibt strukturell klein und ist offengelegt).
+- **`markt`-Achse mit echten Daten** (`data/host_market.json`): Marktgröße = Metropolregion (US zusätzlich
+  Nielsen-DMA-belegt), statt der früheren Stadionkapazität. Bleibt ehrlich ein Standort-Proxy (kein Fan/Broadcast-Wert)
+  und ist nur im cap=4-Modus wirksam.
+- **Reproduzierbar:** alle Zahlen deterministisch (exakter Solver / feste Seeds).
+
+**Fertig & lauffähig:** Datenlayer (72/72 offizielle Venues, 0 Fallback), Geo-/Reise-Modell mit
+Local-Transfer, Scoring (echte Marktdaten), exakter Solver + SA mit harter Kapazität (Schritt-für-Schritt
+verifiziert), Pareto-Explorer (cap=4), What-if-Engine, Ops-Dossiers, Dashboard, `compare_vs_fifa`,
+Venue-Cross-Check (FBref), Tests (27, grün).
+
+**Inzwischen umgesetzt:** What-if/Disruption-Engine (`src/wc/whatif.py`, exakte Re-Optimierung
+unter force/forbid, meldet infeasible statt zu „reparieren"), Ops-Dossiers je Team
+(`src/wc/dossier.py`, ehrliches Reise-Briefing ohne erfundene Hotel-/Security-Daten),
+zweite unabhängige Quelle fürs Venue-Matching (FBref-Cross-Check, 72/72 identisch, als Test verankert).
+
+**Bewusst noch offen (siehe `docs/HANDOVER_WC_PORT.md`):** restliche K.o.-Venues (für das
+Reisemodell der Gruppenphase irrelevant; FBref führt sie nur ergebnisabhängig, nicht als feste
+Slot-Venues). Reisezeit-/Ruhetage-Constraints sind datenbedingt nicht sinnvoll (s.o.).

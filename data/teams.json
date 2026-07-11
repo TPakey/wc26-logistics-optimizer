@@ -1,0 +1,67 @@
+{
+  "_source": "FIFA-Finalauslosung 2026 (5. Dez. 2025, Washington, D.C.) gemäß Wikipedia '2026 FIFA World Cup' Gruppentabellen, Stand 2026-06. 48 Teams in 12 Gruppen A–L.",
+  "_note": "Konföderationen: UEFA, CONMEBOL, CONCACAF, CAF, AFC, OFC. (H) = Gastgeber. 'id' = FIFA-Ländercode (3 Buchstaben). 'base_camp' = optimierbare Entscheidungsvariable (Team-Basislager-Stadt), Default null = vom Optimierer zu setzen.",
+  "tournament": "FIFA World Cup 2026",
+  "format": {"teams": 48, "groups": 12, "group_size": 4, "advance": "Top 2 je Gruppe + 8 beste Gruppendritte = 32 ins K.o."},
+  "teams": [
+    {"id": "MEX", "name": "Mexiko", "name_en": "Mexico", "group": "A", "confederation": "CONCACAF", "host": true, "base_camp": null},
+    {"id": "RSA", "name": "Südafrika", "name_en": "South Africa", "group": "A", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "KOR", "name": "Südkorea", "name_en": "South Korea", "group": "A", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "CZE", "name": "Tschechien", "name_en": "Czech Republic", "group": "A", "confederation": "UEFA", "host": false, "base_camp": null},
+
+    {"id": "CAN", "name": "Kanada", "name_en": "Canada", "group": "B", "confederation": "CONCACAF", "host": true, "base_camp": null},
+    {"id": "BIH", "name": "Bosnien und Herzegowina", "name_en": "Bosnia and Herzegovina", "group": "B", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "QAT", "name": "Katar", "name_en": "Qatar", "group": "B", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "SUI", "name": "Schweiz", "name_en": "Switzerland", "group": "B", "confederation": "UEFA", "host": false, "base_camp": null},
+
+    {"id": "BRA", "name": "Brasilien", "name_en": "Brazil", "group": "C", "confederation": "CONMEBOL", "host": false, "base_camp": null},
+    {"id": "MAR", "name": "Marokko", "name_en": "Morocco", "group": "C", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "HAI", "name": "Haiti", "name_en": "Haiti", "group": "C", "confederation": "CONCACAF", "host": false, "base_camp": null},
+    {"id": "SCO", "name": "Schottland", "name_en": "Scotland", "group": "C", "confederation": "UEFA", "host": false, "base_camp": null},
+
+    {"id": "USA", "name": "USA", "name_en": "United States", "group": "D", "confederation": "CONCACAF", "host": true, "base_camp": null},
+    {"id": "PAR", "name": "Paraguay", "name_en": "Paraguay", "group": "D", "confederation": "CONMEBOL", "host": false, "base_camp": null},
+    {"id": "AUS", "name": "Australien", "name_en": "Australia", "group": "D", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "TUR", "name": "Türkei", "name_en": "Turkey", "group": "D", "confederation": "UEFA", "host": false, "base_camp": null},
+
+    {"id": "GER", "name": "Deutschland", "name_en": "Germany", "group": "E", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "CUW", "name": "Curaçao", "name_en": "Curaçao", "group": "E", "confederation": "CONCACAF", "host": false, "base_camp": null},
+    {"id": "CIV", "name": "Elfenbeinküste", "name_en": "Ivory Coast", "group": "E", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "ECU", "name": "Ecuador", "name_en": "Ecuador", "group": "E", "confederation": "CONMEBOL", "host": false, "base_camp": null},
+
+    {"id": "NED", "name": "Niederlande", "name_en": "Netherlands", "group": "F", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "JPN", "name": "Japan", "name_en": "Japan", "group": "F", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "SWE", "name": "Schweden", "name_en": "Sweden", "group": "F", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "TUN", "name": "Tunesien", "name_en": "Tunisia", "group": "F", "confederation": "CAF", "host": false, "base_camp": null},
+
+    {"id": "BEL", "name": "Belgien", "name_en": "Belgium", "group": "G", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "EGY", "name": "Ägypten", "name_en": "Egypt", "group": "G", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "IRN", "name": "Iran", "name_en": "Iran", "group": "G", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "NZL", "name": "Neuseeland", "name_en": "New Zealand", "group": "G", "confederation": "OFC", "host": false, "base_camp": null},
+
+    {"id": "ESP", "name": "Spanien", "name_en": "Spain", "group": "H", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "CPV", "name": "Kap Verde", "name_en": "Cape Verde", "group": "H", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "KSA", "name": "Saudi-Arabien", "name_en": "Saudi Arabia", "group": "H", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "URU", "name": "Uruguay", "name_en": "Uruguay", "group": "H", "confederation": "CONMEBOL", "host": false, "base_camp": null},
+
+    {"id": "FRA", "name": "Frankreich", "name_en": "France", "group": "I", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "SEN", "name": "Senegal", "name_en": "Senegal", "group": "I", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "IRQ", "name": "Irak", "name_en": "Iraq", "group": "I", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "NOR", "name": "Norwegen", "name_en": "Norway", "group": "I", "confederation": "UEFA", "host": false, "base_camp": null},
+
+    {"id": "ARG", "name": "Argentinien", "name_en": "Argentina", "group": "J", "confederation": "CONMEBOL", "host": false, "base_camp": null},
+    {"id": "ALG", "name": "Algerien", "name_en": "Algeria", "group": "J", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "AUT", "name": "Österreich", "name_en": "Austria", "group": "J", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "JOR", "name": "Jordanien", "name_en": "Jordan", "group": "J", "confederation": "AFC", "host": false, "base_camp": null},
+
+    {"id": "POR", "name": "Portugal", "name_en": "Portugal", "group": "K", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "COD", "name": "DR Kongo", "name_en": "DR Congo", "group": "K", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "UZB", "name": "Usbekistan", "name_en": "Uzbekistan", "group": "K", "confederation": "AFC", "host": false, "base_camp": null},
+    {"id": "COL", "name": "Kolumbien", "name_en": "Colombia", "group": "K", "confederation": "CONMEBOL", "host": false, "base_camp": null},
+
+    {"id": "ENG", "name": "England", "name_en": "England", "group": "L", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "CRO", "name": "Kroatien", "name_en": "Croatia", "group": "L", "confederation": "UEFA", "host": false, "base_camp": null},
+    {"id": "GHA", "name": "Ghana", "name_en": "Ghana", "group": "L", "confederation": "CAF", "host": false, "base_camp": null},
+    {"id": "PAN", "name": "Panama", "name_en": "Panama", "group": "L", "confederation": "CONCACAF", "host": false, "base_camp": null}
+  ]
+}

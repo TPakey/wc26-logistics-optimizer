@@ -19,6 +19,18 @@ from tools.compare_vs_fifa import fifa_cities_and_assignment
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Die Website ist englisch, data/ fuehrt deutsche Teamnamen
+ENGLISH = {
+    "MEX": "Mexico", "RSA": "South Africa", "KOR": "South Korea", "CZE": "Czechia",
+    "CAN": "Canada", "BIH": "Bosnia and Herzegovina", "QAT": "Qatar", "SUI": "Switzerland",
+    "BRA": "Brazil", "MAR": "Morocco", "SCO": "Scotland", "AUS": "Australia", "TUR": "Türkiye",
+    "GER": "Germany", "CIV": "Ivory Coast", "NED": "Netherlands", "SWE": "Sweden",
+    "TUN": "Tunisia", "BEL": "Belgium", "EGY": "Egypt", "NZL": "New Zealand", "ESP": "Spain",
+    "CPV": "Cape Verde", "KSA": "Saudi Arabia", "FRA": "France", "IRQ": "Iraq", "NOR": "Norway",
+    "ARG": "Argentina", "ALG": "Algeria", "AUT": "Austria", "JOR": "Jordan", "COD": "DR Congo",
+    "UZB": "Uzbekistan", "COL": "Colombia", "CRO": "Croatia",
+}
+
 
 def build() -> dict:
     host, teams = load_cities(), load_teams()
@@ -52,7 +64,7 @@ def build() -> dict:
         "camps": sites,
         "venues": {c.id: {"name": c.city, "country": c.country, "lat": c.lat, "lon": c.lon}
                    for c in host.values()},
-        "teams": {t.id: {"name": t.name, "group": t.group, "camp": [real[t.id], best[t.id]]}
+        "teams": {t.id: {"name": ENGLISH.get(t.id, t.name), "group": t.group, "camp": [real[t.id], best[t.id]]}
                   for t in teams.values()},
         "games": games, "plans": plans, "simulations": result["n_sims"],
         "histogram_edges": [float(x) for x in HISTOGRAM_EDGES],

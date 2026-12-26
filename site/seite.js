@@ -1,7 +1,7 @@
 /* Alle Zahlen kommen aus data.json (tools/export_site_data.py), die Karte aus karte.json. */
 const $ = s => document.querySelector(s), html = document.documentElement;
-const nf = new Intl.NumberFormat('de-DE'), km = n => nf.format(Math.round(n)) + ' km';
-const pct = n => new Intl.NumberFormat('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}).format(n).replace('-', '−') + ' %';
+const nf = new Intl.NumberFormat('en-US'), km = n => nf.format(Math.round(n)) + ' km';
+const pct = n => new Intl.NumberFormat('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}).format(n).replace('-', '−') + '%';
 const REAL = 'FIFA (reale Camps)', PLAN = 'Tausch, ganzes Turnier';
 
 /* dieselbe Kegelprojektion wie im Film (Einheit 1000 km) */
@@ -14,12 +14,12 @@ const proj = (() => { const r = d => d*Math.PI/180, R = 6.371, a = r(25), b = r(
   const fertig = () => hero.classList.add('fertig');
   if (!html.classList.contains('anim')) { fertig(); k.hidden = true; return; }
   const hoch = matchMedia('(max-aspect-ratio: 1/1)').matches; v.src = `film/wm-${hoch ? 'hoch' : 'breit'}.mp4`;
-  const text = () => k.textContent = v.ended ? 'Noch einmal' : v.paused ? 'Weiter' : 'Anhalten';
+  const text = () => k.textContent = v.ended ? 'Replay' : v.paused ? 'Resume' : 'Pause';
   v.addEventListener('playing', () => { lief = true; hero.classList.add('film'); text(); });
   v.addEventListener('timeupdate', () => { if (v.currentTime > 8.5) fertig(); });
   for (const e of ['pause', 'ended']) v.addEventListener(e, text);
   v.addEventListener('ended', fertig);
-  const notfall = () => { if (!lief) { fertig(); k.textContent = 'Abspielen'; } };
+  const notfall = () => { if (!lief) { fertig(); k.textContent = 'Play'; } };
   v.addEventListener('error', notfall); v.play().catch(notfall); setTimeout(notfall, 5000);
   k.onclick = () => { if (v.ended || !lief) { hero.classList.remove('fertig'); v.currentTime = 0; v.play().catch(fertig); } else v.paused ? v.play() : v.pause(); };
   let selbst = false;                                  /* ausser Sicht anhalten, zurueck im Bild weiter */
@@ -64,8 +64,8 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
   function waehle(id) {
     jetzt = id; const t = T[id], d = spart(id), camps = t.camp.map(c => D.camps[c]), P = camps.map(xy), gleich = t.camp[0] === t.camp[1];
     $('#team').value = id;
-    $('#satz').innerHTML = gleich ? `<b>${t.name}</b> bleibt in ${ort(t.camp[0])}: ${km(t.km[0])} in ${t.spiele.length} Spielen.`
-      : `<b>${t.name}</b> hätte in ${ort(t.camp[1])} statt ${ort(t.camp[0])} gewohnt: ${km(t.km[1])} statt ${km(t.km[0])}, ${d >= 0 ? `<b>${km(d)} weniger</b>` : `${km(-d)} mehr, damit andere mehr sparen`}.`;
+    $('#satz').innerHTML = gleich ? `<b>${t.name}</b> would stay in ${ort(t.camp[0])}: ${km(t.km[0])} over ${t.spiele.length} matches.`
+      : `<b>${t.name}</b> would have stayed in ${ort(t.camp[1])} instead of ${ort(t.camp[0])}: ${km(t.km[1])} instead of ${km(t.km[0])}, ${d >= 0 ? `<b>${km(d)} less</b>` : `${km(-d)} more, so that others save more`}.`;
     const orte = [...new Set(t.spiele.map(s => s.g.venue))], belegt = [...orte.map(v => xy(D.venues[v])), ...P].map(p => ({l: p[0] - 7, r: p[0] + 7, o: p[1] - 7, u: p[1] + 7}));
     let s = LAND; const linie = (i, stil) => orte.map((v, j) => `<path class="weg" d="${bogen(P[i], xy(D.venues[v]), i ? .16 : -.16)}" fill="none" stroke-linecap="round" ${stil}/>`).join('');
     if (!gleich) s += linie(0, 'stroke="#FF5A2C" stroke-width="3" stroke-dasharray="7 7"');
@@ -76,17 +76,17 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
     for (const v of orte) { const p = xy(D.venues[v]); if (P.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 14)) s += schild(p, D.venues[v].name.replace(/ Bay Area| Area/, ''), belegt); }
     S.innerHTML = s;
     if (html.classList.contains('anim')) S.querySelectorAll('.weg').forEach((w, i) => { if (!w.hasAttribute('stroke-dasharray')) { const l = w.getTotalLength(); w.animate([{strokeDasharray: l, strokeDashoffset: l}, {strokeDasharray: l, strokeDashoffset: 0}], {duration: 700, delay: i*30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'}); } else w.animate([{opacity: 0}, {opacity: 1}], {duration: 400}); });
-    const runde = {GROUP: '', R32: 'Sechzehntelfinale, ', R16: 'Achtelfinale, ', QF: 'Viertelfinale, ', SF: 'Halbfinale, ', '3RD': 'Spiel um Platz 3, ', FINAL: 'Finale, '};
-    $('#spiele').innerHTML = t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('de-DE', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}gegen ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s>${nf.format(Math.round(k[0]))}</s> <b>${km(k[1])}</b>`}</span></li>`).join('');
+    const runde = {GROUP: '', R32: 'Round of 32 ', R16: 'Round of 16 ', QF: 'Quarter-final ', SF: 'Semi-final ', '3RD': 'Third place ', FINAL: 'Final '};
+    $('#spiele').innerHTML = t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('en-US', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}vs ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s>${nf.format(Math.round(k[0]))}</s> <b>${km(k[1])}</b>`}</span></li>`).join('');
     document.querySelectorAll('[data-t]').forEach(e => { const an = e.dataset.t === id; e.classList.toggle('an', an); });
     lies(id);
   }
-  const lies = id => { const d = spart(id); $('#balkentext').innerHTML = `${T[id].name}: <b>${Math.abs(d) < .5 ? 'unverändert' : km(Math.abs(d)) + (d > 0 ? ' weniger' : ' mehr')}</b>`; };
+  const lies = id => { const d = spart(id); $('#balkentext').innerHTML = `${T[id].name}: <b>${Math.abs(d) < .5 ? 'unchanged' : km(Math.abs(d)) + (d > 0 ? ' less' : ' more')}</b>`; };
 
-  $('#team').innerHTML = [...alle].sort((a, b) => T[a].name.localeCompare(T[b].name, 'de')).map(t => `<option value="${t}">${T[t].name}</option>`).join('');
+  $('#team').innerHTML = [...alle].sort((a, b) => T[a].name.localeCompare(T[b].name, 'en')).map(t => `<option value="${t}">${T[t].name}</option>`).join('');
   $('#team').onchange = e => waehle(e.target.value);
   const delta = d => Math.abs(d) < .5 ? '0' : (d > 0 ? '−' : '+') + nf.format(Math.round(Math.abs(d)));
-  $('#tabelle tbody').innerHTML = [...alle].sort((a, b) => T[a].group.localeCompare(T[b].group) || T[a].name.localeCompare(T[b].name, 'de')).map(t => `<tr data-t="${t}"><td><span class="grp">${T[t].group}</span></td><td><button type="button">${T[t].name}</button></td><td>${ort(T[t].camp[0])}</td><td>${T[t].camp[0] === T[t].camp[1] ? 'bleibt' : ort(T[t].camp[1])}</td><td class="r">${delta(spart(t))}</td></tr>`).join('');
+  $('#tabelle tbody').innerHTML = [...alle].sort((a, b) => T[a].group.localeCompare(T[b].group) || T[a].name.localeCompare(T[b].name, 'en')).map(t => `<tr data-t="${t}"><td><span class="grp">${T[t].group}</span></td><td><button type="button">${T[t].name}</button></td><td>${ort(T[t].camp[0])}</td><td>${T[t].camp[0] === T[t].camp[1] ? 'stays' : ort(T[t].camp[1])}</td><td class="r">${delta(spart(t))}</td></tr>`).join('');
   $('#tabelle tbody').onclick = e => { const r = e.target.closest('[data-t]'); if (r) waehle(r.dataset.t); };
 
   /* Balken */
@@ -96,20 +96,20 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
   $('#balken').onpointerover = $('#balken').onfocusin = e => { const b = e.target.closest('[data-t]'); if (b) lies(b.dataset.t); };
   $('#balken').onpointerleave = $('#balken').onfocusout = () => lies(jetzt);
   const w = rang.filter(t => spart(t) > .5).length, m = rang.filter(t => spart(t) < -.5).length;
-  $('#balkenlegende').textContent = `${w} Teams reisen weniger, ${m} mehr, ${48 - w - m} gleich viel. Ein Balken wählt das Team oben in der Karte.`;
+  $('#balkenlegende').textContent = `${w} teams travel less, ${m} travel more, ${48 - w - m} the same. Select a bar to show that team on the map above.`;
 
   /* Plaene */
-  const NAMEN = [[REAL, 'So war es'], ['Staedte cap=3, bisher', 'Erste Fassung, 16 Städte'], ['Tausch, nur Gruppenphase', 'Tausch, nur für die Gruppenphase'], [PLAN, 'Tausch, für das ganze Turnier']];
+  const NAMEN = [[REAL, 'What happened'], ['Staedte cap=3, bisher', 'First version, 16 cities'], ['Tausch, nur Gruppenphase', 'Swap, planned for the group stage only'], [PLAN, 'Swap, planned for the whole tournament']];
   $('#plaene tbody').innerHTML = NAMEN.map(([k, n]) => { const p = D.plans[k], z = k === REAL; return `<tr class="${k === PLAN ? 'an' : ''}"><td>${n}</td><td class="r">${z ? nf.format(Math.round(p.group_km)) + '<span class="einheit"> km</span>' : pct(p.group_pct)}</td><td class="r">${z ? nf.format(Math.round(p.actual_total_km)) + '<span class="einheit"> km</span>' : pct(p.actual_total_pct)}</td><td class="r">${p.groups_with_rivals_sharing}</td></tr>`; }).join('');
 
   /* Verteilung */
   const E = D.histogram_edges, h = plan.histogram, max = Math.max(...h), a = E.findIndex((_, i) => h[i] > 10), z = h.length - [...h].reverse().findIndex(v => v > 10), n = z - a, B = 520, Y = 210, bw = B/n, X = v => (v - E[a])/(E[1] - E[0])*bw, hier = X(plan.actual_total_pct);
-  $('#sichertext').innerHTML = `In ${nf.format(D.simulations)} simulierten Turnieren hätte der Plan fast immer gespart, meist zwischen ${pct(-plan.pct_range_90[1])} und ${pct(-plan.pct_range_90[0])}. Das echte Turnier lag mittendrin.`;
-  const V = $('#verteilung'); V.setAttribute('viewBox', `-14 -34 ${B + 28} ${Y + 66}`); V.setAttribute('aria-label', `Verteilung der Ersparnis, echtes Turnier bei ${pct(plan.actual_total_pct)}`);
+  $('#sichertext').innerHTML = `Across ${nf.format(D.simulations)} simulated tournaments the plan almost always saves distance, and 90% of them land between ${pct(-plan.pct_range_90[1])} and ${pct(-plan.pct_range_90[0])}. The real tournament fell right in the middle.`;
+  const V = $('#verteilung'); V.setAttribute('viewBox', `-14 -34 ${B + 28} ${Y + 66}`); V.setAttribute('aria-label', `Distribution of savings, real tournament at ${pct(plan.actual_total_pct)}`);
   let s = ''; for (let i = a; i < z; i++) { const y = h[i]/max*Y, drin = plan.actual_total_pct >= E[i] && plan.actual_total_pct < E[i + 1]; s += `<rect x="${(i - a)*bw + 1}" y="${Y - y}" width="${bw - 2}" height="${y}" rx="2" fill="${drin ? '#8FE8D9' : '#6d5fd0'}"/>`; }
-  for (let v = Math.ceil(E[a]/3)*3; v <= E[z]; v += 3) s += `<text x="${X(v)}" y="${Y + 20}" text-anchor="middle">${String(v).replace('-', '−')} %</text>`;
-  s += `<text class="hier" x="${hier + 14}" y="-16">${innerWidth <= 640 ? 'Echt' : 'Echtes Turnier'}: ${pct(plan.actual_total_pct)}</text><path d="M${hier} -28V${Y}" stroke="#fff" stroke-width="2"/>`; V.innerHTML = s;
+  for (let v = Math.ceil(E[a]/3)*3; v <= E[z]; v += 3) s += `<text x="${X(v)}" y="${Y + 20}" text-anchor="middle">${String(v).replace('-', '−')}%</text>`;
+  s += `<text class="hier" x="${hier + 14}" y="-16">${innerWidth <= 640 ? 'Actual' : 'Real tournament'}: ${pct(plan.actual_total_pct)}</text><path d="M${hier} -28V${Y}" stroke="#fff" stroke-width="2"/>`; V.innerHTML = s;
 
   waehle(rang[0]);
   window.pruefung = {T, spart, D};
-}).catch(e => { console.error(e); $('#daten').insertAdjacentHTML('afterbegin', '<p>Die Daten konnten nicht geladen werden. Bitte die Seite über einen Webserver öffnen und neu laden.</p>'); });
+}).catch(e => { console.error(e); $('#daten').insertAdjacentHTML('afterbegin', '<p>The data could not be loaded. Open this page through a web server and reload.</p>'); });

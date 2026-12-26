@@ -10,20 +10,20 @@ const proj = (() => { const r = d => d*Math.PI/180, R = 6.371, a = r(25), b = r(
 
 /* ---------- Eroeffnung ---------- */
 (() => {
-  const hero = $('#hero'), v = $('#film'), k = $('#knopf'); let lief = false;
+  const hero = $('#hero'), v = $('#film'), k = $('#knopf'); let lief = false, sicht = true, selbst = false;
   const fertig = () => hero.classList.add('fertig');
   if (!html.classList.contains('anim')) { fertig(); k.hidden = true; return; }
   const hoch = matchMedia('(max-aspect-ratio: 1/1)').matches; v.src = `film/wm-${hoch ? 'hoch' : 'breit'}.mp4`;
   const text = () => k.textContent = v.ended ? 'Replay' : v.paused ? 'Resume' : 'Pause';
-  v.addEventListener('playing', () => { lief = true; hero.classList.add('film'); text(); });
+  v.addEventListener('playing', () => { lief = true; hero.classList.add('film'); if (v.currentTime < 8.5) hero.classList.remove('fertig'); if (!sicht) { v.pause(); selbst = true; } text(); });
   v.addEventListener('timeupdate', () => { if (v.currentTime > 8.5) fertig(); });
   for (const e of ['pause', 'ended']) v.addEventListener(e, text);
   v.addEventListener('ended', fertig);
   const notfall = () => { if (!lief) { fertig(); k.textContent = 'Play'; } };
-  v.addEventListener('error', notfall); v.play().catch(notfall); setTimeout(notfall, 5000);
+  v.addEventListener('error', () => { notfall(); k.hidden = true; }); v.play().catch(notfall); setTimeout(notfall, 5000);
   k.onclick = () => { if (v.ended || !lief) { hero.classList.remove('fertig'); v.currentTime = 0; v.play().catch(fertig); } else v.paused ? v.play() : v.pause(); };
-  let selbst = false;                                  /* ausser Sicht anhalten, zurueck im Bild weiter */
-  new IntersectionObserver(([e]) => { if (!lief || v.ended) return; if (!e.isIntersecting && !v.paused) { v.pause(); selbst = true; } else if (e.isIntersecting && selbst) { v.play(); selbst = false; } }, {threshold: .15}).observe(hero);
+  /* ausser Sicht anhalten, zurueck im Bild weiter */
+  new IntersectionObserver(([e]) => { sicht = e.isIntersecting; if (!lief || v.ended) return; if (!e.isIntersecting && !v.paused) { v.pause(); selbst = true; } else if (e.isIntersecting && selbst) { v.play(); selbst = false; } }, {threshold: .15}).observe(hero);
 })();
 
 /* ---------- Farbblock-Baender ---------- */
@@ -53,35 +53,40 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
   const LAND = Object.entries({ca: '#5a211f', us: '#1f3470', mx: '#164a31'}).map(([l, f]) => `<path fill="${f}" stroke="#0c0c10" stroke-width="1.5" d="${K[l].map(pfad).join('')}"/>`).join('');
   const bogen = (a, b, s) => { const dx = b[0] - a[0], dy = b[1] - a[1]; return `M${a.map(v => v.toFixed(1))}Q${((a[0] + b[0])/2 + dy*s).toFixed(1)} ${((a[1] + b[1])/2 - dx*s).toFixed(1)} ${b.map(v => v.toFixed(1))}`; };
   function schild(p, text, belegt) {                    /* Beschriftung, die niemanden ueberdeckt */
-    const F = innerWidth <= 640 ? 1.6 : 1, w = text.length*7.4*F + 6, B = S.viewBox.baseVal;
-    for (const [dx, dy, an] of [[11, 5, 0], [-11, 5, 1], [0, -13, .5], [0, 10 + 14*F, .5], [11, 21, 0], [-11, 21, 1], [11, -11, 0], [-11, -11, 1]]) {
+    const w = text.length*7.5*F + 6, B = S.viewBox.baseVal;
+    for (const weit of [0, 16, 32, 50]) for (const [dx, dy, an] of [[11 + weit, 5, 0], [-11 - weit, 5, 1], [0, -13 - weit, .5], [0, 10 + 14*F + weit, .5], [11 + weit*.7, 8 + 13*F + weit*.7, 0], [-11 - weit*.7, 8 + 13*F + weit*.7, 1], [11 + weit*.7, -11 - weit*.7, 0], [-11 - weit*.7, -11 - weit*.7, 1]]) {
       const l = p[0] + dx - w*an, r = {l, r: l + w, o: p[1] + dy - 13*F, u: p[1] + dy + 4};
       if (r.l < 2 || r.r > B.width - 2 || r.o < 2 || r.u > B.height - 2 || belegt.some(q => r.l < q.r && r.r > q.l && r.o < q.u && r.u > q.o)) continue;
-      belegt.push(r); return `<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" text-anchor="${['start', 'middle', 'end'][an*2]}">${text}</text>`;
+      belegt.push(r); return `${weit ? `<path d="M${p}L${p[0] + dx*.85} ${p[1] + dy*.85}" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>` : ''}<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" text-anchor="${['start', 'middle', 'end'][an*2]}">${text}</text>`;
     } return '';
   }
-  let jetzt;
+  let jetzt, F = 1;
   function waehle(id) {
     jetzt = id; const t = T[id], d = spart(id), camps = t.camp.map(c => D.camps[c]), P = camps.map(xy), gleich = t.camp[0] === t.camp[1];
     $('#team').value = id;
     $('#satz').innerHTML = gleich ? `<b>${t.name}</b> would stay in ${ort(t.camp[0])}: ${km(t.km[0])} over ${t.spiele.length} matches.`
-      : `<b>${t.name}</b> would have stayed in ${ort(t.camp[1])} instead of ${ort(t.camp[0])}: ${km(t.km[1])} instead of ${km(t.km[0])}, ${d >= 0 ? `<b>${km(d)} less</b>` : `${km(-d)} more, so that others save more`}.`;
+      : `<b>${t.name}</b> would have stayed in ${ort(t.camp[1])} instead of ${ort(t.camp[0])}: ${km(t.km[1])} instead of ${km(t.km[0])}, ${d >= 0 ? `<b>${km(d)} less</b>` : `${km(-d)} more, a cost the plan accepts for the total`}.`;
     const orte = [...new Set(t.spiele.map(s => s.g.venue))], belegt = [...orte.map(v => xy(D.venues[v])), ...P].map(p => ({l: p[0] - 7, r: p[0] + 7, o: p[1] - 7, u: p[1] + 7}));
+    F = 12.5*S.viewBox.baseVal.width/((S.clientWidth || 580)*13); S.style.setProperty('--f', F);
+    $('#l-echt').hidden = gleich; $('#l-plan').textContent = gleich ? 'base camp (unchanged)' : 'better base camp';
     let s = LAND; const linie = (i, stil) => orte.map((v, j) => `<path class="weg" d="${bogen(P[i], xy(D.venues[v]), i ? .16 : -.16)}" fill="none" stroke-linecap="round" ${stil}/>`).join('');
     if (!gleich) s += linie(0, 'stroke="#FF5A2C" stroke-width="3" stroke-dasharray="7 7"');
     s += linie(1, 'stroke="#00B2A9" stroke-width="4"');
     for (const v of orte) { const p = xy(D.venues[v]); s += `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff"/>`; }
     P.forEach((p, i) => { if (i || !gleich) s += `<rect x="${p[0] - 7}" y="${p[1] - 7}" width="14" height="14" rx="3" fill="${i ? '#8FE8D9' : '#FF5A2C'}" stroke="#0c0c10" stroke-width="2"/>`; });
+    const nah = v => P.some(q => Math.hypot(q[0] - xy(D.venues[v])[0], q[1] - xy(D.venues[v])[1]) < 14);
+    for (const v of orte) if (nah(v)) { const p = xy(D.venues[v]); s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#0c0c10" stroke-width="1.5"/>`; }
     P.forEach((p, i) => { if (i || !gleich) s += schild(p, camps[i].name, belegt); });
-    for (const v of orte) { const p = xy(D.venues[v]); if (P.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 14)) s += schild(p, D.venues[v].name.replace(/ Bay Area| Area/, ''), belegt); }
+    for (const v of orte) { const p = xy(D.venues[v]); const n = D.venues[v].name.replace(/ Bay Area| Area/, ''); if (!nah(v) || !camps.some(c => c.name.startsWith(n))) s += schild(p, n, belegt); }
     S.innerHTML = s;
     if (html.classList.contains('anim')) S.querySelectorAll('.weg').forEach((w, i) => { if (!w.hasAttribute('stroke-dasharray')) { const l = w.getTotalLength(); w.animate([{strokeDasharray: l, strokeDashoffset: l}, {strokeDasharray: l, strokeDashoffset: 0}], {duration: 700, delay: i*30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'}); } else w.animate([{opacity: 0}, {opacity: 1}], {duration: 400}); });
     const runde = {GROUP: '', R32: 'Round of 32 ', R16: 'Round of 16 ', QF: 'Quarter-final ', SF: 'Semi-final ', '3RD': 'Third place ', FINAL: 'Final '};
-    $('#spiele').innerHTML = t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('en-US', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}vs ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s>${nf.format(Math.round(k[0]))}</s> <b>${km(k[1])}</b>`}</span></li>`).join('');
-    document.querySelectorAll('[data-t]').forEach(e => { const an = e.dataset.t === id; e.classList.toggle('an', an); });
+    $('#spiele').innerHTML = (gleich ? '' : '<li class="kopfz"><span>Date</span><span>Match</span><span>actual, better</span></li>') + t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('en-US', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}vs ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s><span class="sr">actual camp </span>${nf.format(Math.round(k[0]))}</s> <b><span class="sr">better camp </span>${km(k[1])}</b>`}</span></li>`).join('');
+    document.querySelectorAll('[data-t]').forEach(e => { const an = e.dataset.t === id; e.classList.toggle('an', an); const b = e.matches('button') ? e : e.querySelector('button'); b.setAttribute('aria-pressed', an); b.tabIndex = an ? 0 : -1; });
+    const box = $('.tblbox'), z = $('#tabelle tr.an'); if (z.offsetTop < box.scrollTop + 60 || z.offsetTop + z.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = z.offsetTop - 110;
     lies(id);
   }
-  const lies = id => { const d = spart(id); $('#balkentext').innerHTML = `${T[id].name}: <b>${Math.abs(d) < .5 ? 'unchanged' : km(Math.abs(d)) + (d > 0 ? ' less' : ' more')}</b>`; };
+  const lies = id => { const d = spart(id); $('#balkentext').innerHTML = `${T[id].name}: <b class="${d < -.5 ? 'mehr' : ''}">${Math.abs(d) < .5 ? 'unchanged' : km(Math.abs(d)) + (d > 0 ? ' less' : ' more')}</b> <a href="#t-team">See ${T[id].name} on the map</a>`; };
 
   $('#team').innerHTML = [...alle].sort((a, b) => T[a].name.localeCompare(T[b].name, 'en')).map(t => `<option value="${t}">${T[t].name}</option>`).join('');
   $('#team').onchange = e => waehle(e.target.value);
@@ -96,20 +101,26 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
   $('#balken').onpointerover = $('#balken').onfocusin = e => { const b = e.target.closest('[data-t]'); if (b) lies(b.dataset.t); };
   $('#balken').onpointerleave = $('#balken').onfocusout = () => lies(jetzt);
   const w = rang.filter(t => spart(t) > .5).length, m = rang.filter(t => spart(t) < -.5).length;
-  $('#balkenlegende').textContent = `${w} teams travel less, ${m} travel more, ${48 - w - m} the same. Select a bar to show that team on the map above.`;
+  $('#balkenlegende').textContent = `${w} teams travel less, ${m} travel more, ${48 - w - m} the same. Select a bar to pick that team.`;
 
   /* Plaene */
-  const NAMEN = [[REAL, 'What happened'], ['Staedte cap=3, bisher', 'First version, 16 cities'], ['Tausch, nur Gruppenphase', 'Swap, planned for the group stage only'], [PLAN, 'Swap, planned for the whole tournament']];
+  const NAMEN = [[REAL, 'Real base camps'], ['Staedte cap=3, bisher', 'First version, host cities only'], ['Tausch, nur Gruppenphase', 'Swap, planned for the group stage only'], [PLAN, 'Swap, planned for the whole tournament']];
   $('#plaene tbody').innerHTML = NAMEN.map(([k, n]) => { const p = D.plans[k], z = k === REAL; return `<tr class="${k === PLAN ? 'an' : ''}"><td>${n}</td><td class="r">${z ? nf.format(Math.round(p.group_km)) + '<span class="einheit"> km</span>' : pct(p.group_pct)}</td><td class="r">${z ? nf.format(Math.round(p.actual_total_km)) + '<span class="einheit"> km</span>' : pct(p.actual_total_pct)}</td><td class="r">${p.groups_with_rivals_sharing}</td></tr>`; }).join('');
 
   /* Verteilung */
   const E = D.histogram_edges, h = plan.histogram, max = Math.max(...h), a = E.findIndex((_, i) => h[i] > 10), z = h.length - [...h].reverse().findIndex(v => v > 10), n = z - a, B = 520, Y = 210, bw = B/n, X = v => (v - E[a])/(E[1] - E[0])*bw, hier = X(plan.actual_total_pct);
-  $('#sichertext').innerHTML = `Across ${nf.format(D.simulations)} simulated tournaments the plan almost always saves distance, and 90% of them land between ${pct(-plan.pct_range_90[1])} and ${pct(-plan.pct_range_90[0])}. The real tournament fell right in the middle.`;
+  $('#sichertext').innerHTML = `Across ${nf.format(D.simulations)} simulated tournaments the plan always saves distance, and 90% of them land between ${pct(-plan.pct_range_90[1])} and ${pct(-plan.pct_range_90[0])}. The real tournament fell close to the middle.`;
   const V = $('#verteilung'); V.setAttribute('viewBox', `-14 -34 ${B + 28} ${Y + 66}`); V.setAttribute('aria-label', `Distribution of savings, real tournament at ${pct(plan.actual_total_pct)}`);
   let s = ''; for (let i = a; i < z; i++) { const y = h[i]/max*Y, drin = plan.actual_total_pct >= E[i] && plan.actual_total_pct < E[i + 1]; s += `<rect x="${(i - a)*bw + 1}" y="${Y - y}" width="${bw - 2}" height="${y}" rx="2" fill="${drin ? '#8FE8D9' : '#6d5fd0'}"/>`; }
   for (let v = Math.ceil(E[a]/3)*3; v <= E[z]; v += 3) s += `<text x="${X(v)}" y="${Y + 20}" text-anchor="middle">${String(v).replace('-', '−')}%</text>`;
   s += `<text class="hier" x="${hier + 14}" y="-16">${innerWidth <= 640 ? 'Actual' : 'Real tournament'}: ${pct(plan.actual_total_pct)}</text><path d="M${hier} -28V${Y}" stroke="#fff" stroke-width="2"/>`; V.innerHTML = s;
 
+  /* je Liste ein Tab-Halt, Pfeiltasten wandern */
+  for (const [feld, vor, rueck] of [['#tabelle', 'ArrowDown', 'ArrowUp'], ['#balken', 'ArrowRight', 'ArrowLeft']]) $(feld).addEventListener('keydown', e => {
+    const alle = [...$(feld).querySelectorAll('button')], i = alle.indexOf(document.activeElement); if (i < 0 || ![vor, rueck, 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault(); alle[e.key === 'Home' ? 0 : e.key === 'End' ? alle.length - 1 : Math.max(0, Math.min(alle.length - 1, i + (e.key === vor ? 1 : -1)))].focus();
+  });
+  let b0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== b0) { b0 = innerWidth; waehle(jetzt); } });
   waehle(rang[0]);
   window.pruefung = {T, spart, D};
 }).catch(e => { console.error(e); $('#daten').insertAdjacentHTML('afterbegin', '<p>The data could not be loaded. Open this page through a web server and reload.</p>'); });

@@ -12,7 +12,8 @@ h1,h2,h3,p,ol{margin:0;padding:0}
 a{color:inherit}
 [hidden]{display:none!important}
 .r{text-align:right}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px var(--black);border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sprung{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 14px;z-index:9}.sprung:focus{top:12px}
 
 /* Eroeffnung */
@@ -29,6 +30,8 @@ h1{font:400 clamp(34px,min(4.5vw,7.4svh),78px)/1.04 Anton,sans-serif;text-transf
 .code{font-size:22px;letter-spacing:.02em}
 .wert{background:var(--mint);color:var(--black);border-radius:10px;padding:3px 14px;font-size:28px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
 .uhr{background:#fff;color:var(--black);border-radius:10px;margin:0 14px;padding:3px 14px;font-size:28px;line-height:1.35;white-space:nowrap}
+
+.modell{position:absolute;left:28px;bottom:42px;font-size:15px;font-weight:500;color:#3d3d47}
 .bauchbinde{position:absolute;left:28px;bottom:32px;background:var(--black);color:#fff;border-radius:12px;overflow:hidden;display:flex;align-items:stretch;opacity:0;pointer-events:none}
 .bauchbinde b{font:400 24px/1 Anton,sans-serif;text-transform:uppercase;background:var(--mint);color:var(--black);padding:15px 18px}
 .bauchbinde span{padding:13px 18px;font-weight:600}
@@ -36,6 +39,7 @@ h1{font:400 clamp(34px,min(4.5vw,7.4svh),78px)/1.04 Anton,sans-serif;text-transf
 .steuer>*{font:600 15px/1 "Noto Sans",sans-serif;border:0;border-radius:10px;padding:14px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .steuer button{background:#fff;color:var(--ink)}.steuer a{background:var(--black);color:#fff}
 .steuer button:hover{background:var(--mint)}.steuer a:hover{background:#2a2a33}
+.anim .modell{opacity:0}.anim .fertig .modell{opacity:1;transition:opacity .5s .5s}
 .anim .titelei h1,.anim .titelei .bug{opacity:0;transform:translateY(-26px)}
 .anim .fertig .titelei h1,.anim .fertig .titelei .bug{opacity:1;transform:none;transition:opacity .5s var(--aus),transform .7s var(--aus)}
 .anim .fertig .titelei .bug{transition-delay:.14s}
@@ -48,7 +52,8 @@ h1{font:400 clamp(34px,min(4.5vw,7.4svh),78px)/1.04 Anton,sans-serif;text-transf
 .card{margin-bottom:24px}
 .bc{background:var(--black);border-radius:18px;overflow:hidden;color:#fff;border:5px solid;border-color:transparent var(--e2) var(--e3) var(--e1);border-top:0}
 .top{position:relative;height:52px;overflow:hidden}.top svg{position:absolute;inset:0;width:100%;height:100%}
-.title{position:absolute;inset:0;display:grid;place-content:center;font:400 20px/1 Anton,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.title{position:absolute;inset:0;display:grid;place-content:center;font:400 20px/1 Anton,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.title span{background:var(--black);border-radius:8px;padding:9px 16px 8px}
 .body{padding:20px}
 .body p{max-width:70ch}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid .bc{height:100%}.grid .card{min-width:0}
@@ -66,7 +71,7 @@ select{font:600 17px Oswald,sans-serif;background:#fff;color:var(--black);border
 .p{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;margin-right:8px}
 .spiele{list-style:none;margin-top:14px;font-size:14.5px}
 .spiele li{display:grid;grid-template-columns:74px 1fr auto;gap:10px;padding:7px 0;border-top:1px solid var(--rand)}
-.spiele span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.spiele s{color:var(--coral);text-decoration:none}.spiele b{color:var(--mint);font-weight:600}
+.spiele span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.spiele s{color:#ff8a66;text-decoration:line-through}.spiele .kopfz{color:var(--leise);border:0}.spiele b{color:var(--mint);font-weight:600}
 .rechts{position:relative;min-height:420px}
 .tblbox{position:absolute;inset:0;overflow:auto;background:#fff;border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink)}
@@ -75,10 +80,10 @@ td.r{font-variant-numeric:tabular-nums;white-space:nowrap}
 th{font:600 13px/1.25 Oswald,sans-serif;color:var(--muted);position:sticky;top:0;background:#fff;z-index:1;vertical-align:bottom}
 #tabelle tr[data-t]{cursor:pointer}#tabelle tr[data-t]:hover{background:#f3f1e8}
 #tabelle tr.an{background:#dff6f1;box-shadow:inset 4px 0 0 var(--teal)}
-#tabelle button{all:unset;cursor:pointer;font-weight:600}#tabelle button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:3px}
+#tabelle button{all:unset;cursor:pointer;font-weight:600}#tabelle button:focus-visible{outline:3px solid var(--black);outline-offset:3px;border-radius:3px}
 .grp{display:inline-block;min-width:22px;text-align:center;background:var(--black);color:#fff;border-radius:4px;font:600 12px/1.6 Oswald,sans-serif}
 
-.lese{font-size:17px;min-height:1.6em}.lese b{color:var(--mint)}
+.lese{font-size:17px;min-height:1.6em}.lese b{color:var(--mint)}.lese b.mehr{color:#ff8a66}.lese a{font-size:15px;margin-left:10px;color:var(--leise)}
 .klein{font-size:14px;color:var(--leise);margin-top:8px}
 #balken{display:grid;grid-template-columns:repeat(48,1fr);height:300px;margin-top:12px;position:relative}
 #balken button{all:unset;position:relative;cursor:pointer}
@@ -94,16 +99,18 @@ th{font:600 13px/1.25 Oswald,sans-serif;color:var(--muted);position:sticky;top:0
 .grenzen{border-top:1px solid var(--rand)}
 footer.page{padding:10px 20px 44px;font-size:14px;color:var(--muted)}footer p{max-width:90ch;margin-bottom:8px}
 
-@media(max-width:900px){.team,.grid{grid-template-columns:minmax(0,1fr)}.grid{gap:0}.wie{grid-template-columns:1fr;gap:20px}.rechts{min-height:0}.tblbox{position:static;max-height:460px}}
+@media(max-width:1140px){.team{grid-template-columns:minmax(0,1fr)}.rechts{min-height:0}.tblbox{position:relative;max-height:460px}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.wie{grid-template-columns:1fr;gap:20px}}
+@media(max-height:560px) and (min-width:641px){#hero{min-height:330px}.marke{top:10px}.titelei{top:58px;gap:8px}.bug{zoom:.8}.steuer,.bauchbinde{bottom:14px}.modell{display:none}}
 @media(max-width:640px){
   .marke{left:16px;top:16px;font-size:15px;padding:10px 13px}.titelei{top:76px;padding:0 14px}h1{font-size:clamp(31px,9.4vw,44px)}
   .bug{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;gap:8px;padding:10px;width:100%;max-width:360px}
   .seite,.seite:first-child,.seite:last-child{padding:0;display:grid;gap:2px;justify-items:center}.seite:last-child .code{order:-1}.code{font-size:16px}.wert{font-size:23px;padding:3px 8px;width:100%}
   .uhr{grid-column:1/-1;grid-row:1;margin:0;font-size:24px}
   .bauchbinde{left:16px;right:16px;bottom:84px;display:grid}.bauchbinde b{font-size:21px;padding:11px 14px}.bauchbinde span{padding:9px 14px;font-size:15px}
-  .steuer{left:16px;right:16px;bottom:20px}.steuer>*{flex:1;justify-content:center;padding:14px 10px}
+  .modell{left:0;right:0;bottom:80px;text-align:center;font-size:14px}.steuer{left:16px;right:16px;bottom:20px}.steuer>*{flex:1;justify-content:center;padding:14px 10px}
   .page{padding:20px 12px 0}.body{padding:16px 14px}.title{font-size:18px}
   #balken{height:230px}#balken small{display:none}#balken i{left:6%;right:6%}
-  #tabelle th:nth-child(3),#tabelle td:nth-child(3),#tabelle th:first-child,#tabelle td:first-child{display:none}#tabelle{hyphens:auto}.hell td:first-child{min-width:0}.hell th,.hell td{padding:8px 6px;font-size:13px}.hell td.r{font-size:13px}.hell .einheit{display:none}#karte,#verteilung{--f:1.6}.spiele li{grid-template-columns:62px 1fr auto}select{max-width:none}
+  #tabelle th:nth-child(3),#tabelle td:nth-child(3),#tabelle th:first-child,#tabelle td:first-child{display:none}#tabelle{hyphens:auto}.hell td:first-child{min-width:0}.hell th,.hell td{padding:8px 6px;font-size:13px}.hell td.r{font-size:13px}.hell .einheit{display:none}#verteilung{--f:1.6}.spiele li{grid-template-columns:62px 1fr auto}select{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

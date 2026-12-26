@@ -23,11 +23,12 @@
   <div class="titelei">
     <h1><span id="h-km">–</span> less travel, same base camps</h1>
     <div class="bug" role="group" aria-label="Travel distance compared across all 104 matches">
-      <span class="seite"><span class="code">ACTUAL</span><span class="wert" id="h-echt">–</span></span>
+      <span class="seite"><span class="code">REAL CAMPS</span><span class="wert" id="h-echt">–</span></span>
       <span class="uhr" id="h-pct">–</span>
-      <span class="seite"><span class="wert" id="h-plan">–</span><span class="code">PLAN</span></span>
+      <span class="seite"><span class="wert" id="h-plan">–</span><span class="code">NEW PLAN</span></span>
     </div>
   </div>
+  <p class="modell">Straight-line distance over all 104 matches</p>
   <div class="steuer"><button id="knopf" type="button">Pause</button><a href="#daten">See the data</a></div>
 </header>
 
@@ -35,12 +36,12 @@
 
   <section class="card rv" aria-labelledby="t-team">
     <div class="bc" style="--e1:var(--yellow);--e2:var(--cyan);--e3:var(--violet)">
-      <div class="top" data-c="#F2E84B,#36A83B,#33C9D6" data-b1="42,30,14" data-b2="70,82,-11"><h2 class="title" id="t-team">Your team</h2></div>
+      <div class="top" data-c="#F2E84B,#36A83B,#33C9D6" data-b1="42,30,14" data-b2="70,82,-11"><h2 class="title" id="t-team"><span>Your team</span></h2></div>
       <div class="body team">
         <div class="links">
           <div class="wahl"><label for="team">Team</label><select id="team"></select><p id="satz" aria-live="polite"></p></div>
           <svg id="karte" role="img" aria-labelledby="satz"></svg>
-          <div class="legende"><span><i class="l echt"></i>actual base camp</span><span><i class="l plan"></i>better base camp</span><span><i class="p"></i>venue</span></div>
+          <div class="legende"><span id="l-echt"><i class="l echt"></i>actual base camp</span><span><i class="l plan"></i><span id="l-plan">better base camp</span></span><span><i class="p"></i>venue</span></div>
           <ol id="spiele" class="spiele"></ol>
         </div>
         <div class="rechts"><div class="tblbox" tabindex="0" role="region" aria-label="All 48 teams">
@@ -52,7 +53,7 @@
 
   <section class="card rv" aria-labelledby="t-balken">
     <div class="bc" style="--e1:var(--cyan);--e2:var(--pink);--e3:var(--yellow)">
-      <div class="top" data-c="#33C9D6,#5B2BD6,#F2538A" data-b1="22,12,9" data-b2="58,50,-9"><h2 class="title" id="t-balken">Savings by team</h2></div>
+      <div class="top" data-c="#33C9D6,#5B2BD6,#F2538A" data-b1="22,12,9" data-b2="58,50,-9"><h2 class="title" id="t-balken"><span>Savings by team</span></h2></div>
       <div class="body">
         <p class="lese" id="balkentext"></p>
         <div id="balken"></div>
@@ -64,16 +65,16 @@
   <div class="grid">
     <section class="card rv" aria-labelledby="t-22">
       <div class="bc" style="--e1:var(--coral);--e2:var(--lav);--e3:var(--blue)">
-        <div class="top" data-c="#FF5A2C,#E5342A,#8E7BE8" data-b1="46,32,11" data-b2="72,84,-11"><h2 class="title" id="t-22">Why not 22 percent</h2></div>
+        <div class="top" data-c="#FF5A2C,#E5342A,#8E7BE8" data-b1="46,32,11" data-b2="72,84,-11"><h2 class="title" id="t-22"><span>Why not 22 percent?</span></h2></div>
         <div class="body">
-          <p>The first version claimed 22 percent. That only held for the group stage, and in eleven of twelve groups it put opponents in the same city.</p>
-          <div class="tw"><table id="plaene" class="hell"><thead><tr><th>Plan</th><th class="r">Group stage</th><th class="r">Whole tournament</th><th class="r">Groups with rivals sharing a town</th></tr></thead><tbody></tbody></table></div>
+          <p>The first version of this project claimed 22 percent. That only held for the group stage, and in eleven of twelve groups it put opponents in the same city.</p>
+          <div class="tw"><table id="plaene" class="hell"><thead><tr><th>Plan</th><th class="r">Group stage</th><th class="r">Whole tournament</th><th class="r">Groups with rivals in the same city</th></tr></thead><tbody></tbody></table></div>
         </div>
       </div>
     </section>
     <section class="card rv" aria-labelledby="t-sicher">
       <div class="bc" style="--e1:var(--lav);--e2:var(--lime);--e3:var(--coral)">
-        <div class="top" data-c="#8E7BE8,#2C5FC9,#A9E05A" data-b1="36,24,-7" data-b2="76,66,7"><h2 class="title" id="t-sicher">Luck or plan</h2></div>
+        <div class="top" data-c="#8E7BE8,#2C5FC9,#A9E05A" data-b1="36,24,-7" data-b2="76,66,7"><h2 class="title" id="t-sicher"><span>Luck or design?</span></h2></div>
         <div class="body">
           <p id="sichertext"></p>
           <svg id="verteilung" role="img"></svg>
@@ -84,19 +85,19 @@
 
   <section class="card rv" aria-labelledby="t-wie">
     <div class="bc" style="--e1:var(--red);--e2:var(--green);--e3:var(--blue)">
-      <div class="top" data-c="#E5352B,#36A83B,#2C5FC9" data-b1="30,20,8" data-b2="68,60,-8"><h2 class="title" id="t-wie">How it works</h2></div>
+      <div class="top" data-c="#E5352B,#36A83B,#2C5FC9" data-b1="30,20,8" data-b2="68,60,-8"><h2 class="title" id="t-wie"><span>How it works</span></h2></div>
       <div class="body wie">
         <div><h3>Simulate first</h3><p>Elo ratings from before the opening match produce 20,000 tournaments. They show how likely each team is to play in each stadium.</p></div>
-        <div><h3>Assign better</h3><p>The same 44 locations, each used as often as before, and the three hosts stay put. An exact solver finds the best assignment without placing group rivals in the same town.</p></div>
+        <div><h3>Assign better</h3><p>The same 44 base camps, each used as often as before, and the three hosts stay put. An exact solver finds the best assignment without placing group rivals in the same city.</p></div>
         <div><h3>Check against reality</h3><p>Only then do the real results come in. Every round trip counts until a team is knocked out, measured in a straight line.</p></div>
       </div>
-      <div class="body grenzen"><p><b>What the model does not know:</b> Teams also choose a base camp for its training pitches, climate and privacy. The model only counts distance. It also assumes that every team keeps its base camp until it is knocked out.</p></div>
+      <div class="body grenzen"><p><b>What the model does not know:</b> Teams also choose a base camp for its training pitches, climate and privacy. The model only counts distance and time zones. It also assumes that every team keeps its base camp until it is knocked out.</p></div>
     </div>
   </section>
 </main>
 
 <footer class="page">
-  <p>Unofficial project by Jonas, not affiliated with FIFA. Sources: schedule and base camps from FIFA, knockout matches from Wikipedia (CC BY-SA 4.0), Elo ratings from eloratings.net, map from Natural Earth.</p>
+  <p>Unofficial project by Jonas, not affiliated with FIFA. Sources: schedule from FIFA, base camps and knockout matches from Wikipedia (CC BY-SA 4.0), Elo ratings from eloratings.net, map from Natural Earth.</p>
   <p><a href="https://github.com/TPakey/wc26-logistics-optimizer">Code on GitHub</a></p>
 </footer>
 <script src="seite.js"></script>

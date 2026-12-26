@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from src.wc.loader import load_cities, load_matches, load_teams
@@ -30,6 +31,9 @@ ENGLISH = {
     "ARG": "Argentina", "ALG": "Algeria", "AUT": "Austria", "JOR": "Jordan", "COD": "DR Congo",
     "UZB": "Uzbekistan", "COL": "Colombia", "CRO": "Croatia",
 }
+
+# Kuerzel mexikanischer Bundesstaaten kennt kaum jemand (BC waere auch British Columbia)
+MEXICO = re.compile(r", (JAL|HID|QR|NL)$|(?<=Tijuana), BC$")
 
 
 def build() -> dict:
@@ -58,7 +62,7 @@ def build() -> dict:
     if any(abs(a - b) > 20 for a, b in zip(total, expected)):
         raise RuntimeError(f"Summe je Spiel {total} passt nicht zum Vergleich {expected}")
 
-    sites = {s: {"name": names[s[5:]]["place"], "lat": places[s].lat, "lon": places[s].lon}
+    sites = {s: {"name": MEXICO.sub(", Mexico", names[s[5:]]["place"]), "lat": places[s].lat, "lon": places[s].lon}
              for s in sorted(set(real.values()))}
     return {
         "camps": sites,

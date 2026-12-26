@@ -28,6 +28,10 @@ from src.wc.tournament import (actual_plays, leg_costs, play_probabilities,
 from tools.compare_vs_fifa import fifa_cities_and_assignment
 
 
+# Klassen der Ersparnis in Prozent fuer die Verteilung auf der Website
+HISTOGRAM_EDGES = np.arange(-20.0, 0.5, 0.5)
+
+
 def build(n_sims: int = 20_000, seed: int = 2026) -> dict:
     host, teams = load_cities(), load_teams()
     matches = load_matches()
@@ -84,6 +88,8 @@ def build(n_sims: int = 20_000, seed: int = 2026) -> dict:
         total = r["group_km"] + sim_ko[name]
         saving = (total / (ref["group_km"] + sim_ko["FIFA (reale Camps)"]) - 1) * 100
         r["pct_range_90"] = [float(x) for x in np.percentile(saving, [5, 95])]
+        count, _ = np.histogram(saving, bins=HISTOGRAM_EDGES)
+        r["histogram"] = [int(x) for x in count]
     champion = Counter()                                  # Plausibilitaet der Simulation
     for t, q in zip(tids, p[:, -1]):
         champion[t] = float(q)

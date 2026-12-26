@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WM 2026 Logistics Optimizer</title>
+<meta name="description" content="Dieselben Quartiere, besser verteilt: 48 Teams, 104 Spiele, geprüft am echten Verlauf der WM 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101014'/%3E%3Cpath d='M6 22Q16 2 26 22' fill='none' stroke='%238FE8D9' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="schrift/schrift.css">
+<link rel="stylesheet" href="stil.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.hash!=='#ende')document.documentElement.classList.add('anim')</script>
+</head>
+<body>
+<a class="sprung" href="#daten">Zu den Daten</a>
+
+<header id="hero" aria-label="Eröffnung">
+  <div class="buehne">
+    <video id="film" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <picture id="ruhe"><source media="(max-aspect-ratio: 1/1)" srcset="film/wm-hoch-ende.jpg"><img src="film/wm-breit-ende.jpg" alt="Karte von Kanada, den USA und Mexiko mit allen Reisen der 48 Teams zwischen Quartier und Spielort"></picture>
+  </div>
+  <div class="marke"><b>WM 2026</b> Logistics Optimizer</div>
+  <p class="bauchbinde" aria-hidden="true"><b>48 Teams, 104 Spiele</b><span>jede Reise vom Quartier zum Stadion</span></p>
+  <div class="titelei">
+    <h1><span id="h-km">–</span> weniger Reise, dieselben Quartiere</h1>
+    <div class="bug" role="group" aria-label="Vergleich der Reise-Kilometer über alle 104 Spiele">
+      <span class="seite"><span class="code">ECHT</span><span class="wert" id="h-echt">–</span></span>
+      <span class="uhr" id="h-pct">–</span>
+      <span class="seite"><span class="wert" id="h-plan">–</span><span class="code">PLAN</span></span>
+    </div>
+  </div>
+  <div class="steuer"><button id="knopf" type="button">Anhalten</button><a href="#daten">Zu den Daten</a></div>
+</header>
+
+<main id="daten" class="page">
+
+  <section class="card rv" aria-labelledby="t-team">
+    <div class="bc" style="--e1:var(--yellow);--e2:var(--cyan);--e3:var(--violet)">
+      <div class="top" data-c="#F2E84B,#36A83B,#33C9D6" data-b1="42,30,14" data-b2="70,82,-11"><h2 class="title" id="t-team">Dein Team</h2></div>
+      <div class="body team">
+        <div class="links">
+          <div class="wahl"><label for="team">Team</label><select id="team"></select><p id="satz" aria-live="polite"></p></div>
+          <svg id="karte" role="img" aria-labelledby="satz"></svg>
+          <div class="legende"><span><i class="l echt"></i>echtes Quartier</span><span><i class="l plan"></i>besseres Quartier</span><span><i class="p"></i>Spielort</span></div>
+          <ol id="spiele" class="spiele"></ol>
+        </div>
+        <div class="rechts"><div class="tblbox" tabindex="0" role="region" aria-label="Alle 48 Teams">
+          <table id="tabelle"><thead><tr><th>Gr.</th><th>Team</th><th>Quartier echt</th><th>Quartier besser</th><th class="r">km</th></tr></thead><tbody></tbody></table>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card rv" aria-labelledby="t-balken">
+    <div class="bc" style="--e1:var(--cyan);--e2:var(--pink);--e3:var(--yellow)">
+      <div class="top" data-c="#33C9D6,#5B2BD6,#F2538A" data-b1="22,12,9" data-b2="58,50,-9"><h2 class="title" id="t-balken">Einsparung je Team</h2></div>
+      <div class="body">
+        <p class="lese" id="balkentext"></p>
+        <div id="balken"></div>
+        <p class="klein" id="balkenlegende"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card rv" aria-labelledby="t-22">
+      <div class="bc" style="--e1:var(--coral);--e2:var(--lav);--e3:var(--blue)">
+        <div class="top" data-c="#FF5A2C,#E5342A,#8E7BE8" data-b1="46,32,11" data-b2="72,84,-11"><h2 class="title" id="t-22">Warum nicht 22 Prozent</h2></div>
+        <div class="body">
+          <p>Die erste Fassung meldete 22 Prozent. Das stimmte nur für die Gruppenphase, und in elf von zwölf Gruppen wohnten Gegner in derselben Stadt.</p>
+          <div class="tw"><table id="plaene" class="hell"><thead><tr><th>Plan</th><th class="r">Gruppen&shy;phase</th><th class="r">Ganzes Turnier</th><th class="r">Gruppen mit Gegnern im selben Ort</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+    <section class="card rv" aria-labelledby="t-sicher">
+      <div class="bc" style="--e1:var(--lav);--e2:var(--lime);--e3:var(--coral)">
+        <div class="top" data-c="#8E7BE8,#2C5FC9,#A9E05A" data-b1="36,24,-7" data-b2="76,66,7"><h2 class="title" id="t-sicher">Glück oder Plan</h2></div>
+        <div class="body">
+          <p id="sichertext"></p>
+          <svg id="verteilung" role="img"></svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card rv" aria-labelledby="t-wie">
+    <div class="bc" style="--e1:var(--red);--e2:var(--green);--e3:var(--blue)">
+      <div class="top" data-c="#E5352B,#36A83B,#2C5FC9" data-b1="30,20,8" data-b2="68,60,-8"><h2 class="title" id="t-wie">So funktioniert es</h2></div>
+      <div class="body wie">
+        <div><h3>Vorher rechnen</h3><p>Aus den Elo-Werten von vor dem Eröffnungsspiel entstehen 20.000 Turniere. Sie zeigen, wie wahrscheinlich jedes Team in welchem Stadion spielt.</p></div>
+        <div><h3>Besser verteilen</h3><p>Dieselben 44 Orte, gleich oft belegt, die drei Gastgeber bleiben, wo sie sind. Ein exakter Löser findet die beste Verteilung, ohne Gruppengegner am selben Ort.</p></div>
+        <div><h3>Am echten Turnier prüfen</h3><p>Erst danach kommen die echten Ergebnisse dazu. Gezählt wird jede Hin- und Rückreise bis zum Ausscheiden, Luftlinie.</p></div>
+      </div>
+      <div class="body grenzen"><p><b>Was die Rechnung nicht weiß:</b> Teams wählen ihr Quartier auch nach Trainingsplatz, Klima und Ruhe. Sie rechnet nur Wege. Und sie nimmt an, dass jedes Team bis zum Ausscheiden in seinem Quartier bleibt.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="page">
+  <p>Inoffizielles Projekt von Jonas, nicht mit der FIFA verbunden. Quellen: Spielplan und Quartiere FIFA, K.-o.-Spiele Wikipedia (CC BY-SA 4.0), Elo-Werte eloratings.net, Karte Natural Earth.</p>
+  <p><a href="https://github.com/TPakey/wc26-logistics-optimizer">Code auf GitHub</a></p>
+</footer>
+<script src="seite.js"></script>
+</body>
+</html>

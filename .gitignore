@@ -9,3 +9,5 @@ output/
 *.bundle
 .DS_Store
 .claude/
+film/wm.json
+film/bilder/

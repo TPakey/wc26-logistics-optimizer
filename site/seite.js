@@ -1,0 +1,115 @@
+/* Alle Zahlen kommen aus data.json (tools/export_site_data.py), die Karte aus karte.json. */
+const $ = s => document.querySelector(s), html = document.documentElement;
+const nf = new Intl.NumberFormat('de-DE'), km = n => nf.format(Math.round(n)) + ' km';
+const pct = n => new Intl.NumberFormat('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}).format(n).replace('-', '−') + ' %';
+const REAL = 'FIFA (reale Camps)', PLAN = 'Tausch, ganzes Turnier';
+
+/* dieselbe Kegelprojektion wie im Film (Einheit 1000 km) */
+const proj = (() => { const r = d => d*Math.PI/180, R = 6.371, a = r(25), b = r(48), n = (Math.sin(a) + Math.sin(b))/2, C = Math.cos(a)**2 + 2*n*Math.sin(a), r0 = R*Math.sqrt(C - 2*n*Math.sin(r(39)))/n;
+  return (lon, lat) => { const q = R*Math.sqrt(C - 2*n*Math.sin(r(lat)))/n, t = n*r(lon + 96); return [q*Math.sin(t), -(r0 - q*Math.cos(t))]; }; })();
+
+/* ---------- Eroeffnung ---------- */
+(() => {
+  const hero = $('#hero'), v = $('#film'), k = $('#knopf'); let lief = false;
+  const fertig = () => hero.classList.add('fertig');
+  if (!html.classList.contains('anim')) { fertig(); k.hidden = true; return; }
+  const hoch = matchMedia('(max-aspect-ratio: 1/1)').matches; v.src = `film/wm-${hoch ? 'hoch' : 'breit'}.mp4`;
+  const text = () => k.textContent = v.ended ? 'Noch einmal' : v.paused ? 'Weiter' : 'Anhalten';
+  v.addEventListener('playing', () => { lief = true; hero.classList.add('film'); text(); });
+  v.addEventListener('timeupdate', () => { if (v.currentTime > 8.5) fertig(); });
+  for (const e of ['pause', 'ended']) v.addEventListener(e, text);
+  v.addEventListener('ended', fertig);
+  const notfall = () => { if (!lief) { fertig(); k.textContent = 'Abspielen'; } };
+  v.addEventListener('error', notfall); v.play().catch(notfall); setTimeout(notfall, 5000);
+  k.onclick = () => { if (v.ended || !lief) { hero.classList.remove('fertig'); v.currentTime = 0; v.play().catch(fertig); } else v.paused ? v.play() : v.pause(); };
+  let selbst = false;                                  /* ausser Sicht anhalten, zurueck im Bild weiter */
+  new IntersectionObserver(([e]) => { if (!lief || v.ended) return; if (!e.isIntersecting && !v.paused) { v.pause(); selbst = true; } else if (e.isIntersecting && selbst) { v.play(); selbst = false; } }, {threshold: .15}).observe(hero);
+})();
+
+/* ---------- Farbblock-Baender ---------- */
+document.querySelectorAll('.top[data-c]').forEach(t => {
+  const [a, b, c] = t.dataset.c.split(','), f = s => { const [o, u, w] = s.split(',').map(Number); return `M${o} 0C${o + w} 15 ${u + w} 29 ${u} 44L100 44V0Z`; };
+  t.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path fill="${a}" d="M0 0H100V44H0Z"/><path fill="${b}" d="${f(t.dataset.b1)}"/><path fill="${c}" d="${f(t.dataset.b2)}"/></svg>`);
+});
+if (html.classList.contains('anim')) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08}); document.querySelectorAll('.rv').forEach(e => io.observe(e)); }
+
+Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); }))).then(([D, K]) => {
+  const plan = D.plans[PLAN], echt = D.plans[REAL], T = D.teams;
+  $('#h-km').textContent = km(Math.round(echt.actual_total_km) - Math.round(plan.actual_total_km));
+  $('#h-echt').textContent = km(echt.actual_total_km); $('#h-plan').textContent = km(plan.actual_total_km); $('#h-pct').textContent = pct(plan.actual_total_pct);
+
+  /* Reisen je Team */
+  for (const t of Object.values(T)) { t.km = [0, 0]; t.spiele = []; }
+  for (const g of D.games) g.teams.forEach((t, i) => { const k = [g.km[0][i], g.km[1][i]]; T[t].km[0] += k[0]; T[t].km[1] += k[1]; T[t].spiele.push({g, k, gegner: g.teams[1 - i]}); });
+  for (const t of Object.values(T)) t.km = t.km.map(Math.round);   /* angezeigte Werte muessen aufgehen */
+  const spart = id => T[id].km[0] - T[id].km[1], alle = Object.keys(T), rang = [...alle].sort((a, b) => spart(b) - spart(a));
+  const ort = c => D.camps[c].name;
+
+  /* Karte */
+  const alleP = Object.values(K).flat(2), x0 = Math.min(...alleP.map(p => p[0])) - .1, x1 = Math.max(...alleP.map(p => p[0])) + .1, y0 = -Math.max(...alleP.map(p => p[1])) - .05, y1 = -Math.min(...alleP.map(p => p[1])) + .1, Z = 150;
+  const S = $('#karte'), xy = p => { const q = proj(p.lon, p.lat); return [(q[0] - x0)*Z, (q[1] - y0)*Z]; };
+  S.setAttribute('viewBox', `0 0 ${((x1 - x0)*Z).toFixed(0)} ${((y1 - y0)*Z).toFixed(0)}`);
+  const pfad = r => 'M' + r.map(([x, y]) => `${((x - x0)*Z).toFixed(1)} ${((-y - y0)*Z).toFixed(1)}`).join('L') + 'Z';
+  const LAND = Object.entries({ca: '#5a211f', us: '#1f3470', mx: '#164a31'}).map(([l, f]) => `<path fill="${f}" stroke="#0c0c10" stroke-width="1.5" d="${K[l].map(pfad).join('')}"/>`).join('');
+  const bogen = (a, b, s) => { const dx = b[0] - a[0], dy = b[1] - a[1]; return `M${a.map(v => v.toFixed(1))}Q${((a[0] + b[0])/2 + dy*s).toFixed(1)} ${((a[1] + b[1])/2 - dx*s).toFixed(1)} ${b.map(v => v.toFixed(1))}`; };
+  function schild(p, text, belegt) {                    /* Beschriftung, die niemanden ueberdeckt */
+    const F = innerWidth <= 640 ? 1.6 : 1, w = text.length*7.4*F + 6, B = S.viewBox.baseVal;
+    for (const [dx, dy, an] of [[11, 5, 0], [-11, 5, 1], [0, -13, .5], [0, 10 + 14*F, .5], [11, 21, 0], [-11, 21, 1], [11, -11, 0], [-11, -11, 1]]) {
+      const l = p[0] + dx - w*an, r = {l, r: l + w, o: p[1] + dy - 13*F, u: p[1] + dy + 4};
+      if (r.l < 2 || r.r > B.width - 2 || r.o < 2 || r.u > B.height - 2 || belegt.some(q => r.l < q.r && r.r > q.l && r.o < q.u && r.u > q.o)) continue;
+      belegt.push(r); return `<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" text-anchor="${['start', 'middle', 'end'][an*2]}">${text}</text>`;
+    } return '';
+  }
+  let jetzt;
+  function waehle(id) {
+    jetzt = id; const t = T[id], d = spart(id), camps = t.camp.map(c => D.camps[c]), P = camps.map(xy), gleich = t.camp[0] === t.camp[1];
+    $('#team').value = id;
+    $('#satz').innerHTML = gleich ? `<b>${t.name}</b> bleibt in ${ort(t.camp[0])}: ${km(t.km[0])} in ${t.spiele.length} Spielen.`
+      : `<b>${t.name}</b> hätte in ${ort(t.camp[1])} statt ${ort(t.camp[0])} gewohnt: ${km(t.km[1])} statt ${km(t.km[0])}, ${d >= 0 ? `<b>${km(d)} weniger</b>` : `${km(-d)} mehr, damit andere mehr sparen`}.`;
+    const orte = [...new Set(t.spiele.map(s => s.g.venue))], belegt = [...orte.map(v => xy(D.venues[v])), ...P].map(p => ({l: p[0] - 7, r: p[0] + 7, o: p[1] - 7, u: p[1] + 7}));
+    let s = LAND; const linie = (i, stil) => orte.map((v, j) => `<path class="weg" d="${bogen(P[i], xy(D.venues[v]), i ? .16 : -.16)}" fill="none" stroke-linecap="round" ${stil}/>`).join('');
+    if (!gleich) s += linie(0, 'stroke="#FF5A2C" stroke-width="3" stroke-dasharray="7 7"');
+    s += linie(1, 'stroke="#00B2A9" stroke-width="4"');
+    for (const v of orte) { const p = xy(D.venues[v]); s += `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff"/>`; }
+    P.forEach((p, i) => { if (i || !gleich) s += `<rect x="${p[0] - 7}" y="${p[1] - 7}" width="14" height="14" rx="3" fill="${i ? '#8FE8D9' : '#FF5A2C'}" stroke="#0c0c10" stroke-width="2"/>`; });
+    P.forEach((p, i) => { if (i || !gleich) s += schild(p, camps[i].name, belegt); });
+    for (const v of orte) { const p = xy(D.venues[v]); if (P.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 14)) s += schild(p, D.venues[v].name.replace(/ Bay Area| Area/, ''), belegt); }
+    S.innerHTML = s;
+    if (html.classList.contains('anim')) S.querySelectorAll('.weg').forEach((w, i) => { if (!w.hasAttribute('stroke-dasharray')) { const l = w.getTotalLength(); w.animate([{strokeDasharray: l, strokeDashoffset: l}, {strokeDasharray: l, strokeDashoffset: 0}], {duration: 700, delay: i*30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'}); } else w.animate([{opacity: 0}, {opacity: 1}], {duration: 400}); });
+    const runde = {GROUP: '', R32: 'Sechzehntelfinale, ', R16: 'Achtelfinale, ', QF: 'Viertelfinale, ', SF: 'Halbfinale, ', '3RD': 'Spiel um Platz 3, ', FINAL: 'Finale, '};
+    $('#spiele').innerHTML = t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('de-DE', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}gegen ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s>${nf.format(Math.round(k[0]))}</s> <b>${km(k[1])}</b>`}</span></li>`).join('');
+    document.querySelectorAll('[data-t]').forEach(e => { const an = e.dataset.t === id; e.classList.toggle('an', an); });
+    lies(id);
+  }
+  const lies = id => { const d = spart(id); $('#balkentext').innerHTML = `${T[id].name}: <b>${Math.abs(d) < .5 ? 'unverändert' : km(Math.abs(d)) + (d > 0 ? ' weniger' : ' mehr')}</b>`; };
+
+  $('#team').innerHTML = [...alle].sort((a, b) => T[a].name.localeCompare(T[b].name, 'de')).map(t => `<option value="${t}">${T[t].name}</option>`).join('');
+  $('#team').onchange = e => waehle(e.target.value);
+  const delta = d => Math.abs(d) < .5 ? '0' : (d > 0 ? '−' : '+') + nf.format(Math.round(Math.abs(d)));
+  $('#tabelle tbody').innerHTML = [...alle].sort((a, b) => T[a].group.localeCompare(T[b].group) || T[a].name.localeCompare(T[b].name, 'de')).map(t => `<tr data-t="${t}"><td><span class="grp">${T[t].group}</span></td><td><button type="button">${T[t].name}</button></td><td>${ort(T[t].camp[0])}</td><td>${T[t].camp[0] === T[t].camp[1] ? 'bleibt' : ort(T[t].camp[1])}</td><td class="r">${delta(spart(t))}</td></tr>`).join('');
+  $('#tabelle tbody').onclick = e => { const r = e.target.closest('[data-t]'); if (r) waehle(r.dataset.t); };
+
+  /* Balken */
+  const mx = spart(rang[0]), mn = Math.min(0, spart(rang.at(-1))), H = 100/(mx - mn), nu = mx*H;
+  $('#balken').innerHTML = rang.map((t, i) => { const d = spart(t), h = Math.max(Math.abs(d)*H, .4); return `<button type="button" data-t="${t}" aria-label="${T[t].name}, ${delta(d)} km"><i class="${d < -.5 ? 'minus' : ''}" style="${d < -.5 ? `top:${nu}%` : `bottom:${100 - nu}%`};height:${h}%"></i><small style="top:calc(${nu}% ${d < -.5 ? '- 14px' : '+ 5px'})">${t}</small></button>`; }).join('');
+  $('#balken').onclick = e => { const b = e.target.closest('[data-t]'); if (b) waehle(b.dataset.t); };
+  $('#balken').onpointerover = $('#balken').onfocusin = e => { const b = e.target.closest('[data-t]'); if (b) lies(b.dataset.t); };
+  $('#balken').onpointerleave = $('#balken').onfocusout = () => lies(jetzt);
+  const w = rang.filter(t => spart(t) > .5).length, m = rang.filter(t => spart(t) < -.5).length;
+  $('#balkenlegende').textContent = `${w} Teams reisen weniger, ${m} mehr, ${48 - w - m} gleich viel. Ein Balken wählt das Team oben in der Karte.`;
+
+  /* Plaene */
+  const NAMEN = [[REAL, 'So war es'], ['Staedte cap=3, bisher', 'Erste Fassung, 16 Städte'], ['Tausch, nur Gruppenphase', 'Tausch, nur für die Gruppenphase'], [PLAN, 'Tausch, für das ganze Turnier']];
+  $('#plaene tbody').innerHTML = NAMEN.map(([k, n]) => { const p = D.plans[k], z = k === REAL; return `<tr class="${k === PLAN ? 'an' : ''}"><td>${n}</td><td class="r">${z ? nf.format(Math.round(p.group_km)) + '<span class="einheit"> km</span>' : pct(p.group_pct)}</td><td class="r">${z ? nf.format(Math.round(p.actual_total_km)) + '<span class="einheit"> km</span>' : pct(p.actual_total_pct)}</td><td class="r">${p.groups_with_rivals_sharing}</td></tr>`; }).join('');
+
+  /* Verteilung */
+  const E = D.histogram_edges, h = plan.histogram, max = Math.max(...h), a = E.findIndex((_, i) => h[i] > 10), z = h.length - [...h].reverse().findIndex(v => v > 10), n = z - a, B = 520, Y = 210, bw = B/n, X = v => (v - E[a])/(E[1] - E[0])*bw, hier = X(plan.actual_total_pct);
+  $('#sichertext').innerHTML = `In ${nf.format(D.simulations)} simulierten Turnieren hätte der Plan fast immer gespart, meist zwischen ${pct(-plan.pct_range_90[1])} und ${pct(-plan.pct_range_90[0])}. Das echte Turnier lag mittendrin.`;
+  const V = $('#verteilung'); V.setAttribute('viewBox', `-14 -34 ${B + 28} ${Y + 66}`); V.setAttribute('aria-label', `Verteilung der Ersparnis, echtes Turnier bei ${pct(plan.actual_total_pct)}`);
+  let s = ''; for (let i = a; i < z; i++) { const y = h[i]/max*Y, drin = plan.actual_total_pct >= E[i] && plan.actual_total_pct < E[i + 1]; s += `<rect x="${(i - a)*bw + 1}" y="${Y - y}" width="${bw - 2}" height="${y}" rx="2" fill="${drin ? '#8FE8D9' : '#6d5fd0'}"/>`; }
+  for (let v = Math.ceil(E[a]/3)*3; v <= E[z]; v += 3) s += `<text x="${X(v)}" y="${Y + 20}" text-anchor="middle">${String(v).replace('-', '−')} %</text>`;
+  s += `<text class="hier" x="${hier + 14}" y="-16">${innerWidth <= 640 ? 'Echt' : 'Echtes Turnier'}: ${pct(plan.actual_total_pct)}</text><path d="M${hier} -28V${Y}" stroke="#fff" stroke-width="2"/>`; V.innerHTML = s;
+
+  waehle(rang[0]);
+  window.pruefung = {T, spart, D};
+}).catch(e => { console.error(e); $('#daten').insertAdjacentHTML('afterbegin', '<p>Die Daten konnten nicht geladen werden. Bitte die Seite über einen Webserver öffnen und neu laden.</p>'); });

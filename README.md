@@ -1,9 +1,28 @@
 # FIFA World Cup 2026 Logistics Optimizer
 
-Ein Optimierer für die Team-Reiselogistik der WM-Gruppenphase (72 Spiele,
-16 Gastgeberstädte): welches Team residiert in welcher Camp-Stadt, sodass die
-Gesamt-Reisedistanz minimal wird, unter einer harten Kapazitätsgrenze je Stadt.
-Kanonisches Ergebnis: **187.270 km gegenüber den realen FIFA-Camps (239.858 km),
+Wo hätten die 48 Teams der WM 2026 wohnen sollen? Mit denselben Quartieren, nur anders
+verteilt, wären sie im ganzen echten Turnier **10,2 % weniger gereist** (450.149 → 404.253 km),
+geplant nur mit Wissen von vor dem Eröffnungsspiel. Details unter
+[Nachprüfung am echten Turnier](#nachprüfung-am-echten-turnier-2026-12-26).
+
+## Website
+
+`site/` ist die fertige Seite, reines HTML, CSS und JavaScript ohne Build. Alle Zahlen kommen
+aus `site/data.json`.
+
+```bash
+python -m tools.export_site_data            # Zahlen neu rechnen
+python -m http.server 8903 --directory site # ansehen: http://localhost:8903
+```
+
+Der Eröffnungsfilm entsteht in Blender aus denselben Daten: `python film/daten.py`, dann
+`Blender -b --python film/karte.py -- art=wm hoch=0 film=0-250 B=1600 SA=32 mb=1 ziel=<Ordner>`.
+
+## Der ursprüngliche Optimierer (nur Gruppenphase)
+
+Er wählt für die Gruppenphase (72 Spiele, 16 Gastgeberstädte), welches Team in welcher
+Camp-Stadt wohnt, sodass die Gesamt-Reisedistanz minimal wird, unter einer harten
+Kapazitätsgrenze je Stadt. Kanonisches Ergebnis: **187.270 km gegenüber den realen FIFA-Camps (239.858 km),
 also −22 %**, deterministisch und beweisbar optimal (exakter Transport-Solver).
 (−22 % ist die gerundete Darstellung von exakt **−21,9 %** — dieselbe Zahl, zwei
 Rundungen; die Cap-Sensitivitätstabelle im Abschnitt *Status* führt den exakten

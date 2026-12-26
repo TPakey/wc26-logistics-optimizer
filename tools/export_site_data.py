@@ -14,7 +14,7 @@ from pathlib import Path
 from src.wc.loader import load_cities, load_matches, load_teams
 from src.wc.tournament import load_knockout
 from src.wc.travel import compute_team_travel
-from tools.compare_full_tournament import build as compare
+from tools.compare_full_tournament import HISTOGRAM_EDGES, build as compare
 from tools.compare_vs_fifa import fifa_cities_and_assignment
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +55,7 @@ def build() -> dict:
         "teams": {t.id: {"name": t.name, "group": t.group, "camp": [real[t.id], best[t.id]]}
                   for t in teams.values()},
         "games": games, "plans": plans, "simulations": result["n_sims"],
+        "histogram_edges": [float(x) for x in HISTOGRAM_EDGES],
     }
 
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-26 — Ganzes Turnier, geprüft am echten Verlauf
+
+- Neu: `src/wc/tournament.py` (Elo-Simulation, erwartete Kosten, exakte Zuordnung ohne
+  Gruppengegner am selben Ort) und `tools/compare_full_tournament.py`.
+- Neu: `data/wc2026_knockout.json` (32 echte K.-o.-Spiele) und
+  `data/elo_pre_tournament.json` (Stand vor dem Eröffnungsspiel).
+- Befund: Die kanonische Lösung (−21,9 %, unverändert) setzt in 11 von 12 Gruppen Gegner in
+  dieselbe Camp-Stadt und spart über das ganze echte Turnier 8,4 %. Der Tausch der realen
+  Camps mit Blick auf das ganze Turnier spart 10,2 %, ohne geteilte Orte.
+- `tests_wc/test_tournament.py`: 6 Tests. Kanonische Zahlen und Dashboard unverändert.
+
 ## 2026-07-11 (4) — Making-of-Sektion am Seitenende (nur UI)
 
 Neue Abschluss-Kachel „Wie dieses Dashboard entsteht" (Farbblock-Band in der

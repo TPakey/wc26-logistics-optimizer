@@ -44,6 +44,35 @@ kritischen neuen Tests. Die volle Audit- und Remediation-Spur steht in
 
 ---
 
+## Nachprüfung am echten Turnier (2026-12-26)
+
+Die −22 % gelten nur für die **Gruppenphase**, und die Lösung dahinter hat zwei
+Schwächen: In 11 von 12 Gruppen wohnen Gegner derselben Gruppe in derselben
+Camp-Stadt, und die K.-o.-Phase kommt nicht vor. `python -m
+tools.compare_full_tournament` rechnet deshalb alle 104 Spiele nach. Entschieden wird
+nur mit Wissen von vor dem Eröffnungsspiel (Elo, 20.000 simulierte Turniere),
+bewertet wird am tatsächlichen Verlauf:
+
+| Plan | Gruppenphase | ganzes Turnier, erwartet | ganzes Turnier, **echt** | Gruppen mit Gegnern am selben Ort |
+|---|---:|---:|---:|---:|
+| FIFA (reale Camps) | 239.858 km | 450.252 km | 450.149 km | 0 |
+| Städte cap=3 (bisherige Headline) | −21,9 % | −11,7 % | −8,4 % | 11 |
+| Städte cap=3, Gruppengegner getrennt | −13,7 % | −4,8 % | −1,7 % | 0 |
+| Tausch der realen Camps, nur Gruppenphase | −16,3 % | −9,4 % | −8,1 % | 0 |
+| **Tausch der realen Camps, ganzes Turnier** | −14,5 % | **−10,7 %** | **−10,2 %** | 0 |
+
+**Tausch** heißt: dieselben realen Orte, gleich oft belegt, nur anders verteilt; die drei
+Gastgeber bleiben, wo sie waren. Das ist der fairste Vergleich, denn er braucht
+weder eine Annahme über Kapazitäten noch Camps direkt am Stadion.
+
+Grenzen: Das echte Turnier ist nur *ein* Verlauf (90 % der Simulationen liegen zwischen
+−13,8 % und −7,6 %). Angenommen ist, dass jedes Team sein Camp bis zum Ausscheiden behält
+und je Spiel hin- und zurückfährt. Die Verteilung der Gruppendritten nimmt in der
+Simulation die erste zulässige statt der FIFA-Tabelle. Quellen: Wikipedia (K.-o.-Spiele),
+eloratings.net (Elo), jeweils in den Datendateien vermerkt.
+
+---
+
 KI-gestützter Logistik-Optimierer für die FIFA-Weltmeisterschaft 2026 (USA · Kanada · Mexiko, 48 Teams, 16 Gastgeberstädte, 104 Spiele vom 11. Juni bis 19. Juli 2026).
 
 Anders als beim MLB-Projekt ist der **Match-Spielplan durch die FIFA fest vorgegeben** — optimiert wird daher die **Team-Logistik um diesen festen Plan herum**: vor allem die **Basislager-Zuordnung** (welches Team residiert in welcher Gastgeberstadt) und die daraus folgenden Reiserouten zu den Spielorten. Bewertet wird über **drei Zielgrößen** und konfigurierbare Tradeoff-Profile, unter **einer harten Kapazitäts-Constraint** (max. Teams je Camp-Stadt, `cap`; siehe Status).

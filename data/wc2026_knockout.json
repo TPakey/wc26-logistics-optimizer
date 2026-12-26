@@ -1,0 +1,419 @@
+{
+ "_source": "Wikipedia '2026 FIFA World Cup knockout stage' (abgerufen 2026-12-26, CC BY-SA 4.0). Spielort, Datum, Paarung und Sieger aller 32 K.-o.-Spiele; Zuordnung zu den FIFA-Spielnummern ueber die Slots aus match_schedule.json, eindeutig fuer alle 32.",
+ "standings_top3": {
+  "A": [
+   "MEX",
+   "RSA",
+   null
+  ],
+  "B": [
+   "SUI",
+   "CAN",
+   "BIH"
+  ],
+  "C": [
+   "BRA",
+   "MAR",
+   null
+  ],
+  "D": [
+   "USA",
+   "AUS",
+   "PAR"
+  ],
+  "E": [
+   "GER",
+   "CIV",
+   "ECU"
+  ],
+  "F": [
+   "NED",
+   "JPN",
+   "SWE"
+  ],
+  "G": [
+   "BEL",
+   "EGY",
+   null
+  ],
+  "H": [
+   "ESP",
+   "CPV",
+   null
+  ],
+  "I": [
+   "FRA",
+   "NOR",
+   "SEN"
+  ],
+  "J": [
+   "ARG",
+   "AUT",
+   "ALG"
+  ],
+  "K": [
+   "COL",
+   "POR",
+   "COD"
+  ],
+  "L": [
+   "ENG",
+   "CRO",
+   "GHA"
+  ]
+ },
+ "matches": [
+  {
+   "match_id": "M073",
+   "round": "R32",
+   "date": "2026-06-28",
+   "venue": "LAX",
+   "home_slot": "RUA",
+   "away_slot": "RUB",
+   "team_a": "RSA",
+   "team_b": "CAN",
+   "winner": "CAN"
+  },
+  {
+   "match_id": "M074",
+   "round": "R32",
+   "date": "2026-06-29",
+   "venue": "BOS",
+   "home_slot": "WE",
+   "away_slot": "3rd[ABCDF]",
+   "team_a": "GER",
+   "team_b": "PAR",
+   "winner": "PAR"
+  },
+  {
+   "match_id": "M075",
+   "round": "R32",
+   "date": "2026-06-29",
+   "venue": "MTY",
+   "home_slot": "WF",
+   "away_slot": "RUC",
+   "team_a": "NED",
+   "team_b": "MAR",
+   "winner": "MAR"
+  },
+  {
+   "match_id": "M076",
+   "round": "R32",
+   "date": "2026-06-29",
+   "venue": "HOU",
+   "home_slot": "WC",
+   "away_slot": "RUF",
+   "team_a": "BRA",
+   "team_b": "JPN",
+   "winner": "BRA"
+  },
+  {
+   "match_id": "M077",
+   "round": "R32",
+   "date": "2026-06-30",
+   "venue": "NYNJ",
+   "home_slot": "WI",
+   "away_slot": "3rd[CDFGH]",
+   "team_a": "FRA",
+   "team_b": "SWE",
+   "winner": "FRA"
+  },
+  {
+   "match_id": "M078",
+   "round": "R32",
+   "date": "2026-06-30",
+   "venue": "DAL",
+   "home_slot": "RUE",
+   "away_slot": "RUI",
+   "team_a": "CIV",
+   "team_b": "NOR",
+   "winner": "NOR"
+  },
+  {
+   "match_id": "M079",
+   "round": "R32",
+   "date": "2026-06-30",
+   "venue": "MEX",
+   "home_slot": "WA",
+   "away_slot": "3rd[CEFHI]",
+   "team_a": "MEX",
+   "team_b": "ECU",
+   "winner": "MEX"
+  },
+  {
+   "match_id": "M080",
+   "round": "R32",
+   "date": "2026-07-01",
+   "venue": "ATL",
+   "home_slot": "WL",
+   "away_slot": "3rd[EHIJK]",
+   "team_a": "ENG",
+   "team_b": "COD",
+   "winner": "ENG"
+  },
+  {
+   "match_id": "M081",
+   "round": "R32",
+   "date": "2026-07-01",
+   "venue": "SFO",
+   "home_slot": "WD",
+   "away_slot": "3rd[BEFIJ]",
+   "team_a": "USA",
+   "team_b": "BIH",
+   "winner": "USA"
+  },
+  {
+   "match_id": "M082",
+   "round": "R32",
+   "date": "2026-07-01",
+   "venue": "SEA",
+   "home_slot": "WG",
+   "away_slot": "3rd[AEHIJ]",
+   "team_a": "BEL",
+   "team_b": "SEN",
+   "winner": "BEL"
+  },
+  {
+   "match_id": "M083",
+   "round": "R32",
+   "date": "2026-07-02",
+   "venue": "TOR",
+   "home_slot": "RUK",
+   "away_slot": "RUL",
+   "team_a": "POR",
+   "team_b": "CRO",
+   "winner": "POR"
+  },
+  {
+   "match_id": "M084",
+   "round": "R32",
+   "date": "2026-07-02",
+   "venue": "LAX",
+   "home_slot": "WH",
+   "away_slot": "RUJ",
+   "team_a": "ESP",
+   "team_b": "AUT",
+   "winner": "ESP"
+  },
+  {
+   "match_id": "M085",
+   "round": "R32",
+   "date": "2026-07-02",
+   "venue": "VAN",
+   "home_slot": "WB",
+   "away_slot": "3rd[EFGIJ]",
+   "team_a": "SUI",
+   "team_b": "ALG",
+   "winner": "SUI"
+  },
+  {
+   "match_id": "M086",
+   "round": "R32",
+   "date": "2026-07-03",
+   "venue": "MIA",
+   "home_slot": "WJ",
+   "away_slot": "RUH",
+   "team_a": "ARG",
+   "team_b": "CPV",
+   "winner": "ARG"
+  },
+  {
+   "match_id": "M087",
+   "round": "R32",
+   "date": "2026-07-03",
+   "venue": "KAN",
+   "home_slot": "WK",
+   "away_slot": "3rd[DEIJL]",
+   "team_a": "COL",
+   "team_b": "GHA",
+   "winner": "COL"
+  },
+  {
+   "match_id": "M088",
+   "round": "R32",
+   "date": "2026-07-03",
+   "venue": "DAL",
+   "home_slot": "RUD",
+   "away_slot": "RUG",
+   "team_a": "AUS",
+   "team_b": "EGY",
+   "winner": "EGY"
+  },
+  {
+   "match_id": "M089",
+   "round": "R16",
+   "date": "2026-07-04",
+   "venue": "PHL",
+   "home_slot": "W74",
+   "away_slot": "W77",
+   "team_a": "PAR",
+   "team_b": "FRA",
+   "winner": "FRA"
+  },
+  {
+   "match_id": "M090",
+   "round": "R16",
+   "date": "2026-07-04",
+   "venue": "HOU",
+   "home_slot": "W73",
+   "away_slot": "W75",
+   "team_a": "CAN",
+   "team_b": "MAR",
+   "winner": "MAR"
+  },
+  {
+   "match_id": "M091",
+   "round": "R16",
+   "date": "2026-07-05",
+   "venue": "NYNJ",
+   "home_slot": "W76",
+   "away_slot": "W78",
+   "team_a": "BRA",
+   "team_b": "NOR",
+   "winner": "NOR"
+  },
+  {
+   "match_id": "M092",
+   "round": "R16",
+   "date": "2026-07-05",
+   "venue": "MEX",
+   "home_slot": "W79",
+   "away_slot": "W80",
+   "team_a": "MEX",
+   "team_b": "ENG",
+   "winner": "ENG"
+  },
+  {
+   "match_id": "M093",
+   "round": "R16",
+   "date": "2026-07-06",
+   "venue": "DAL",
+   "home_slot": "W83",
+   "away_slot": "W84",
+   "team_a": "POR",
+   "team_b": "ESP",
+   "winner": "ESP"
+  },
+  {
+   "match_id": "M094",
+   "round": "R16",
+   "date": "2026-07-06",
+   "venue": "SEA",
+   "home_slot": "W81",
+   "away_slot": "W82",
+   "team_a": "USA",
+   "team_b": "BEL",
+   "winner": "BEL"
+  },
+  {
+   "match_id": "M095",
+   "round": "R16",
+   "date": "2026-07-07",
+   "venue": "ATL",
+   "home_slot": "W86",
+   "away_slot": "W88",
+   "team_a": "ARG",
+   "team_b": "EGY",
+   "winner": "ARG"
+  },
+  {
+   "match_id": "M096",
+   "round": "R16",
+   "date": "2026-07-07",
+   "venue": "VAN",
+   "home_slot": "W85",
+   "away_slot": "W87",
+   "team_a": "SUI",
+   "team_b": "COL",
+   "winner": "SUI"
+  },
+  {
+   "match_id": "M097",
+   "round": "QF",
+   "date": "2026-07-09",
+   "venue": "BOS",
+   "home_slot": "W89",
+   "away_slot": "W90",
+   "team_a": "FRA",
+   "team_b": "MAR",
+   "winner": "FRA"
+  },
+  {
+   "match_id": "M098",
+   "round": "QF",
+   "date": "2026-07-10",
+   "venue": "LAX",
+   "home_slot": "W93",
+   "away_slot": "W94",
+   "team_a": "ESP",
+   "team_b": "BEL",
+   "winner": "ESP"
+  },
+  {
+   "match_id": "M099",
+   "round": "QF",
+   "date": "2026-07-11",
+   "venue": "MIA",
+   "home_slot": "W91",
+   "away_slot": "W92",
+   "team_a": "NOR",
+   "team_b": "ENG",
+   "winner": "ENG"
+  },
+  {
+   "match_id": "M100",
+   "round": "QF",
+   "date": "2026-07-11",
+   "venue": "KAN",
+   "home_slot": "W95",
+   "away_slot": "W96",
+   "team_a": "ARG",
+   "team_b": "SUI",
+   "winner": "ARG"
+  },
+  {
+   "match_id": "M101",
+   "round": "SF",
+   "date": "2026-07-14",
+   "venue": "DAL",
+   "home_slot": "W97",
+   "away_slot": "W98",
+   "team_a": "FRA",
+   "team_b": "ESP",
+   "winner": "ESP"
+  },
+  {
+   "match_id": "M102",
+   "round": "SF",
+   "date": "2026-07-15",
+   "venue": "ATL",
+   "home_slot": "W99",
+   "away_slot": "W100",
+   "team_a": "ENG",
+   "team_b": "ARG",
+   "winner": "ARG"
+  },
+  {
+   "match_id": "M103",
+   "round": "3RD",
+   "date": "2026-07-18",
+   "venue": "MIA",
+   "home_slot": "LM101",
+   "away_slot": "LM102",
+   "team_a": "FRA",
+   "team_b": "ENG",
+   "winner": "ENG"
+  },
+  {
+   "match_id": "M104",
+   "round": "FINAL",
+   "date": "2026-07-19",
+   "venue": "NYNJ",
+   "home_slot": "W101",
+   "away_slot": "W102",
+   "team_a": "ESP",
+   "team_b": "ARG",
+   "winner": "ESP"
+  }
+ ]
+}

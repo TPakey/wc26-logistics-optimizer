@@ -1,0 +1,44 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WM 2026 Entwurf</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+:root{--ink:#101014;--sea:#eef3f6;--us:#2f62d9;--ca:#e5352b;--mx:#0a8f55;--mint:#8fe8d9;--lime:#b5e655}
+*{box-sizing:border-box;margin:0}body{background:var(--sea);color:var(--ink);font:16px/1.5 "Noto Sans",sans-serif;overflow:hidden}
+#hero{position:relative;height:100svh;overflow:hidden}svg{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;left:40px;top:36px;width:27vw;font:400 clamp(40px,4.7vw,76px)/1.02 Anton,sans-serif;text-transform:uppercase;text-wrap:balance}
+.sub{position:absolute;left:40px;top:calc(62px + 3*4.8vw);max-width:24vw}
+.bug{position:absolute;left:62%;bottom:34px;transform:translateX(-50%);display:flex;align-items:stretch;background:var(--ink);color:#fff;border-radius:14px;overflow:hidden;font-family:Anton}
+.side{display:grid;padding:12px 22px;min-width:220px}.side small{font:600 14px "Noto Sans"}.side b,.mid b{white-space:nowrap}.side b{font-weight:400;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
+.side.plan b{color:var(--mint)}.mid{background:#fff;color:var(--ink);display:grid;place-content:center;padding:0 22px;text-align:center;min-width:128px}
+.mid b{font-weight:400;font-size:30px;line-height:1.1}.mid small{font:600 13px "Noto Sans"}
+.games{position:absolute;left:40px;bottom:34px;width:25vw;font:600 15px/1.6 'Noto Sans'}
+@media(max-width:700px){h1{left:20px;top:20px;font-size:38px;width:88vw}.sub{left:20px;top:106px;font-size:15px;max-width:88vw}.games{left:20px;right:20px;width:auto;bottom:158px;font-size:14px;line-height:1.45;min-height:84px}.bug{left:12px;right:12px;bottom:14px;transform:none;display:grid;grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;grid-row:1;padding:6px;display:flex;gap:12px;justify-content:center;align-items:baseline}.side{min-width:0;padding:10px 14px}.side b{font-size:31px}}
+</style></head><body><div id="hero"><svg id="m" role="img" aria-label="Karte der Reisen aller 48 Teams"></svg>
+<h1>Wo hätten die Teams besser gewohnt?</h1><p class="sub">48 Teams, 104 Spiele, dieselben Quartiere. Nur anders verteilt.</p>
+<div class="games" id="g"></div>
+<div class="bug"><div class="side"><small>So war es</small><b id="a">0</b></div><div class="mid"><b id="d"></b><small id="p"></small></div><div class="side plan"><small>Unser Plan</small><b id="b">0</b></div></div></div>
+<script>
+const f=n=>Math.round(n).toLocaleString('de-DE')+' km';
+Promise.all([fetch('data.json').then(r=>r.json()),d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')]).then(([D,W])=>{
+ const w=innerWidth,h=innerHeight,small=w<700,svg=d3.select('#m').attr('viewBox',`0 0 ${w} ${h}`);
+ const pts={type:'MultiPoint',coordinates:Object.values(D.venues).map(v=>[v.lon,v.lat])};
+ const pr=d3.geoConicEqualArea().parallels([22,50]).rotate([97,0]).fitExtent(small?[[22,205],[w-22,h-275]]:[[w*.35,96],[w-130,h-205]],pts),path=d3.geoPath(pr);
+ const c=topojson.feature(W,W.objects.countries).features;
+ svg.append('clipPath').attr('id','k').append('rect').attr('x',small?0:w*.305).attr('y',small?164:0).attr('width',w).attr('height',h);
+ svg.append('g').attr('clip-path','url(#k)').selectAll('path').data(c.filter(x=>['840','124','484'].includes(x.id))).join('path').attr('d',path).attr('fill',x=>({840:'var(--us)',124:'var(--ca)',484:'var(--mx)'})[x.id]);
+ const arcs=svg.append('g').attr('fill','none'),V=svg.append('g');
+ let R,W0;for(const v of Object.values(D.venues)){const[x,y]=pr([v.lon,v.lat]);V.append('circle').attr('cx',x).attr('cy',y).attr('r',small?4:6).attr('fill','#fff');
+  if(!small)V.append('text').attr('x',x+(R=/Boston|Jersey|Philad|Miami|Houston|Monterrey|Vancouver|Seattle|San Fr|Los Ang/.test(v.name),W0=/Vancouver|Seattle|San Fr|Los Ang/.test(v.name),W0?-11:11)).attr('text-anchor',W0?'end':'start').attr('y',y+(/Jersey/.test(v.name)?1:/Philad/.test(v.name)?12:/Houston/.test(v.name)?20:5)).attr('fill',R?'#101014':'#fff').attr('font-family','Noto Sans').attr('font-size',13).attr('font-weight',600).text(v.name.replace(/ Bay Area|New York\//,''))}
+ const days=[...new Set(D.games.map(g=>g.date))],arc=(s,v)=>{const a=pr([s.lon,s.lat]),b=pr([v.lon,v.lat]),dx=b[0]-a[0],dy=b[1]-a[1];return`M${a}Q${(a[0]+b[0])/2+dy*.18},${(a[1]+b[1])/2-dx*.18-14} ${b}`};
+ let A=0,B=0,i=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash=='#ende';
+ function step(){const d=days[i],gs=D.games.filter(g=>g.date==d);
+  for(const g of gs){g.teams.forEach((t,k)=>{A+=g.km[0][k];B+=g.km[1][k];const cs=D.teams[t].camp;
+    cs.forEach((s,j)=>{const p=arcs.append('path').attr('d',arc(D.camps[s],D.venues[g.venue])).attr('stroke',j?'var(--mint)':'var(--ink)').attr('stroke-width',j?3.5:2.5).attr('stroke-linecap','round');
+     const L=p.node().getTotalLength();p.attr('stroke-dasharray',L).attr('stroke-dashoffset',still?0:L).transition().duration(500).attr('stroke-dashoffset',0).transition().delay(still?1e9:700).duration(400).attr('opacity',0).remove()})})}
+  a.textContent=f(A);b.textContent=f(B);document.getElementById('d').textContent=new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});p.textContent=((B/A-1)*100).toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1}).replace('-','−')+' %';
+  g.innerHTML=gs.slice(0,6).map(x=>`<div>${D.teams[x.teams[0]].name} gegen ${D.teams[x.teams[1]].name}</div>`).join('');
+  if(++i<days.length){still?(arcs.selectAll('*').interrupt().remove(),step()):setTimeout(step,900)}}
+ const a=document.getElementById('a'),b=document.getElementById('b'),p=document.getElementById('p'),g=document.getElementById('g');step()})
+</script></body></html>

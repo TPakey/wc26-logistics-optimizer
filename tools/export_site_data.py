@@ -75,11 +75,27 @@ def build() -> dict:
     }
 
 
+def differences(a, b, path="") -> list[str]:
+    """Abweichungen ausserhalb der Rundung (0,1 km); letzte Nachkommastellen haengen vom System ab."""
+    if isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys():
+        return [d for k in a for d in differences(a[k], b[k], f"{path}/{k}")]
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [d for i, (x, y) in enumerate(zip(a, b)) for d in differences(x, y, f"{path}/{i}")]
+    if isinstance(a, float) and isinstance(b, (int, float)):
+        return [] if abs(a - b) <= 0.11 else [f"{path}: {a} statt {b}"]
+    return [] if a == b else [f"{path}: {a} statt {b}"]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--out", type=Path, default=ROOT / "site" / "data.json")
-    out = p.parse_args().out
-    data = build()
+    p.add_argument("--check", action="store_true", help="nur pruefen, ob die Datei zum Code passt")
+    args = p.parse_args()
+    out, data = args.out, build()
+    if args.check:
+        diff = differences(json.loads(json.dumps(data)), json.loads(out.read_text()))
+        print("\n".join(diff[:20]) or f"{out} passt zum Code")
+        raise SystemExit(bool(diff))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"{out}: {out.stat().st_size / 1024:.0f} KB, {len(data['games'])} Spiele")

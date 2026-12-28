@@ -13,8 +13,8 @@ jobs:
     env:
       PYTHONPATH: ${{ github.workspace }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -26,6 +26,4 @@ jobs:
       - name: Kanonische Zahlen
         run: python -m tools.compare_vs_fifa
       - name: Websitedaten passen zum Code
-        run: |
-          python -m tools.export_site_data --out /tmp/data.json
-          cmp /tmp/data.json site/data.json
+        run: python -m tools.export_site_data --check

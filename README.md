@@ -7,6 +7,8 @@ verteilt, wären sie im ganzen echten Turnier **10,2 % weniger gereist** (450.14
 geplant nur mit Wissen von vor dem Eröffnungsspiel. Details unter
 [Nachprüfung am echten Turnier](#nachprüfung-am-echten-turnier-2026-12-26).
 
+**Live:** https://tpakey.github.io/wc26-logistics-optimizer/
+
 ## Website
 
 `site/` ist die fertige Seite, reines HTML, CSS und JavaScript ohne Build. Alle Zahlen kommen
@@ -44,8 +46,8 @@ hin überarbeitet. Was dabei passiert ist, in Kurzform:
   **drei Ziele** (reise / markt / ops). Erst unter der gewählten Kapazität **cap=3**
   kollabieren markt und ops zu Konstanten, sodass die **Headline ein sauberes
   Ein-Ziel-Transportproblem** ist; die cap=4-Pareto-Front nutzt alle drei weiter.
-- **Die Headline-Zahl war zwischen Dashboard und Vergleichstool inkonsistent.**
-  Jetzt speisen sich beide aus einer einzigen kanonischen Lösung. Eine Zahl, eine
+- **Die Headline-Zahl war zwischen dem früheren Dashboard und dem Vergleichstool
+  inkonsistent.** Seitdem gibt es eine einzige kanonische Lösung. Eine Zahl, eine
   Wahrheit, per Test abgesichert.
 - **Die Spielort-Daten wurden gegen eine zweite, unabhängige Quelle verifiziert**
   (ESPN und FBref): alle 72 Gruppen-Spielorte identisch, 0 Abweichungen, als Test
@@ -129,9 +131,6 @@ python -m src.wc.main --compare-all
 # Pareto-Front über die 3 Zielgrößen (schreibt output/wc/pareto.json):
 python -m src.wc.main --pareto --iterations 8000 --n-interior 8
 
-# Interaktives Dashboard bauen (eigenständige HTML, liest pareto.json):
-python dashboard/build_wc_dashboard.py   # -> dashboard/wc_dashboard.html im Browser öffnen
-
 # Nur Baseline (Basislager = Spielort des 1. Gruppenspiels) bewerten:
 python -m src.wc.main --baseline --profile balanced
 ```
@@ -155,9 +154,12 @@ FIFA World Cup 2026 Logistics Optimizer/
 │   ├── canonical.py         kanonische Lösung (best-of-8) — eine Wahrheit f. Dashboard+compare
 │   ├── profiles.py          Tradeoff-Profile + gewichtete Zielfunktion
 │   ├── optimizer.py         Simulated Annealing über Basislager-Zuordnungen
+│   ├── tournament.py        Ganzes Turnier: Elo-Simulation, erwartete Kosten, Zuordnung
 │   └── main.py              CLI-Einstiegspunkt
+├── site/                    Website
+├── film/                    Quellen des Eröffnungsfilms (Blender)
 ├── tools/build_wc_schedule.py  Spielplan-Generator (Provenienz dokumentiert)
-├── tests/test_wc_core.py    Smoke-/Invarianten-/Determinismus-Tests (6, grün)
+├── tests_wc/                Tests (34)
 └── docs/HANDOVER_WC_PORT.md Modul-Landkarte MLB -> WC + Sprint-Plan für den 1:1-Vollport
 ```
 
@@ -173,8 +175,7 @@ FIFA World Cup 2026 Logistics Optimizer/
 kanonische Lösung (`balanced`, **harte Kapazität cap=3**, **exakt** via min-cost-
 Transport, `src/wc/canonical.py`+`exact.py`): **187.270 km** gegenüber den realen
 FIFA-Camps **239.858 km** → **−22 %** (naive Baseline „Camp = 1. Spielort": 211.485 km).
-Dashboard-Headline und `tools/compare_vs_fifa` speisen sich aus genau dieser
-Funktion und zeigen denselben Wert (verifiziert). CO2 (KPI, Faktor 10 kg/km):
+`tools/compare_vs_fifa` speist sich aus genau dieser Funktion. CO2 (KPI, Faktor 10 kg/km):
 1.873 t vs 2.399 t.
 
 **Die ehrliche Zahl wurde über mehrere Schritte realistischer (jeweils nach unten):**
@@ -206,8 +207,7 @@ belegt (Chart `dashboard/cap_sensitivity.html`, Daten `output/wc/cap_sensitivity
   EXAKT lösbar** (Transport-Problem, `src/wc/exact.py`). Daher ist die Headline **beweisbar optimal**,
   nicht heuristisch — ein schweres Branch-and-Price ist hier unnötig. Der SA (allgemeine Engine für
   cap=4/What-if) wird gegen den Exaktwert verifiziert.
-- **cap=4** als Modus erhalten (markt/ops variieren → echte Mehrziel-Pareto-Front; der Dashboard-
-  Explorer nutzt cap=4, die Headline bleibt cap=3).
+- **cap=4** als Modus erhalten (markt/ops variieren → echte Mehrziel-Pareto-Front; die Headline bleibt cap=3).
 - **Reisezeit-Machbarkeit/Ruhetage bewusst NICHT gebaut:** min. Spielabstand 4 Tage ≫ ~10 h Reise →
   der Constraint würde nie binden (Schein-Constraint). Datenbeleg in `docs/REMEDIATION_2026-06-26.md`.
 - **Baseline-Gültigkeit unter cap=3:** FIFA-Camps gültig (max 1 Team/Ort); **naive Baseline ungültig** (max 4).
@@ -222,8 +222,7 @@ belegt (Chart `dashboard/cap_sensitivity.html`, Daten `output/wc/cap_sensitivity
 
 **Fertig & lauffähig:** Datenlayer (72/72 offizielle Venues, 0 Fallback), Geo-/Reise-Modell mit
 Local-Transfer, Scoring (echte Marktdaten), exakter Solver + SA mit harter Kapazität (Schritt-für-Schritt
-verifiziert), Pareto-Explorer (cap=4), What-if-Engine, Ops-Dossiers, Dashboard, `compare_vs_fifa`,
-Venue-Cross-Check (FBref), Tests (27, grün).
+verifiziert), Pareto-Explorer (cap=4), What-if-Engine, Ops-Dossiers, `compare_vs_fifa`, Venue-Cross-Check (FBref), Tests.
 
 **Inzwischen umgesetzt:** What-if/Disruption-Engine (`src/wc/whatif.py`, exakte Re-Optimierung
 unter force/forbid, meldet infeasible statt zu „reparieren"), Ops-Dossiers je Team
@@ -233,3 +232,11 @@ zweite unabhängige Quelle fürs Venue-Matching (FBref-Cross-Check, 72/72 identi
 **Bewusst noch offen (siehe `docs/HANDOVER_WC_PORT.md`):** restliche K.o.-Venues (für das
 Reisemodell der Gruppenphase irrelevant; FBref führt sie nur ergebnisabhängig, nicht als feste
 Slot-Venues). Reisezeit-/Ruhetage-Constraints sind datenbedingt nicht sinnvoll (s.o.).
+
+## Verwandtes Projekt
+
+Der Reiseoptimierer für den MLB-Spielplan, aus dem dieses Projekt entstanden ist:
+[TPakey/mlb](https://github.com/TPakey/mlb). Sein Code lag früher auch hier und steckt noch
+in der Git-Historie.
+
+Inoffizielles Projekt, nicht mit der FIFA verbunden.

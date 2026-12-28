@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — Neue Website, Repo aufgeräumt
+
+- Neu: `site/` (Website auf Englisch, ohne Markenlogos) mit Eröffnungsfilm aus echten Daten
+  (`film/`).
+- Entfernt: altes Dashboard samt FIFA-Emblem und alle MLB-Reste. Sie bleiben in der
+  Git-Historie, der MLB-Code lebt in TPakey/mlb. Die alte Adresse leitet auf die neue Seite.
+- CI prüft Tests, Prüfsummen, kanonische Zahlen und ob `site/data.json` zum Code passt.
+
 ## 2026-12-26 — Ganzes Turnier, geprüft am echten Verlauf
 
 - Neu: `src/wc/tournament.py` (Elo-Simulation, erwartete Kosten, exakte Zuordnung ohne

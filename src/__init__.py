@@ -1,2 +1,1 @@
-"""MLB Logistics Optimizer."""
-__version__ = "0.1.0"
+"""World Cup 2026 Logistics Optimizer."""

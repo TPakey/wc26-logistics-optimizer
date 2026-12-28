@@ -1,20 +1,14 @@
 {
-  "_note": "Review-Runde 2 (Punkt 8, 2026-06-10): SHA256-Freeze-Manifest gegen stillen Datendrift. Der LocalFileAdapter prueft beim Laden und WARNT bei Abweichung (Abbruch waere zu hart: bewusste Daten-Updates muessen moeglich sein — dann Manifest via tools/verify_data_manifest.py --update erneuern).",
+  "_note": "SHA256-Pruefsummen gegen stillen Datendrift. Nach einem bewussten Daten-Update: python -m tools.verify_data_manifest --update",
   "files": {
-    "mlb_schedule_2024.json": "9733d248b6a6d1635eb91802f504d70ebedc49b5aa87e7ae962cafb40b18879b",
-    "mlb_schedule_2025.json": "5432ba43b927d4bbebf08cc90bcbe12c877b2b0f52624ddb15c2b98314fc12c8",
+    "elo_pre_tournament.json": "35b131c9c42a3deb0cb772decbe014fdddac2b058ba963050605e486216c5f73",
+    "fifa_base_camps.json": "fa2b380c3118d6710b4bdf6a9a8a535c8f9fe76576ce5854507dae280c8e4767",
+    "fifa_fixtures_official.json": "622f68f361ec035790b92d563dbc80b7660d43e63556a60c496463ef46d8d9f2",
+    "host_cities.json": "cdf7017ab54cc045d91efcc6d04743ef210c64b78fa43cff1eebe4f1be6e5b0e",
+    "host_market.json": "128f798f28c05b73575b22d55f9a437be5bb37ea703fb09cb91466f73e17573d",
+    "match_schedule.json": "c1396150a297ec7f15f5046cd9ed0162ec7e9f8cca11ad2e00da5b4911cb709b",
     "teams.json": "cf6a7083b3a305ac12886853fd92b6d8fc22e8aaa6e1ae86a006333cd8f7fa6d",
-    "appendix_c_travel_times.json": "e0de3e86f19aa16f34293ea341c76f2cd66562820095b3345f1b9dab5aab38dc",
-    "mlb_national_tv.json": "163a6e81fb082bfe414ea82dfcdc376e924c52c73e23c684c7d55c52128c28d9",
-    "mlb_broadcasts_2024.json": "4cbc3f881a29a84c98e604963bffe144ad0aae87597838a22418f5a067297e89",
-    "mlb_broadcasts_2025.json": "b39b2525af4dd5ad220e50d842020581821147085212efac7c2393b8d97b33b8",
-    "mlb_broadcasts_2026.json": "a24b47072108b3fa71fbbaad5b5d67581bd607a96a7eda7b2a776dc96714aaf7",
-    "retrosheet/2024SKED.TXT": "497c39f579cbd6db685926cb4ea1efd0a4325f019d8da3b5ecb26dfc7e4c70a4",
-    "retrosheet/2025SKED.TXT": "9d2c372bdb10847fad064e3f40496a9ec9bdcd9b988799b61511ac9bfa30a42e",
-    "retrosheet/2026SKED.TXT": "e19cf7d97c849189dd1151f4cadb6bf77ab5bd9ec8952d6c95b681419fa168e6",
-    "local_events.json": "3d576cf3385758431382667550c040d5da39d752297e0398b5b958a26c7dea4e",
-    "forbes_team_financials_2025.json": "86249162cd5d9a56d3c4ca2c298c81f398fc81790c6c35209dfeef26ca5ef697",
-    "cotenant_sharing.json": "271f58ffe3b80cf877d2206f535482536b20f5b1e807c5b71dc061f28b3a62aa",
-    "gate_receipts_2024.json": "f5d69188c0b9b36c8b3fa4ee99f1cd0190e2d2d4d240a7d6093121216b6f19c8"
+    "venue_crosscheck_fbref.json": "80c2c0eafdf596162a202e5163423fbc154a343b4004602f87131d0b79d6a660",
+    "wc2026_knockout.json": "c87dd928efb962aff549871cfe3d7221810fdfe6b27e4c0407088a5027caab58"
   }
 }

@@ -34,7 +34,11 @@ def exact_min_reise(teams, cities, team_venues, cap: int = 3,
     slots = [c for c in cids for _ in range(cap)]          # 16 × cap Slots
     cost = np.array([[km[t][s] + JETLAG_KM_EQUIV * tz[t][s] for s in slots]
                      for t in tids])
-    rows, cols = linear_sum_assignment(cost)               # exakt: min Gesamt-Reise
+    # Mehrere Zuordnungen sind gleich gut. Damit jedes System dieselbe waehlt: Kosten auf 1 m
+    # runden und Gleichstaende mit einer festen Stoerung (Summe < 0,5 m) entscheiden.
+    tie = np.random.default_rng(0).random((len(tids), len(cids)))
+    tie = np.repeat(tie, cap, axis=1) * 1e-5
+    rows, cols = linear_sum_assignment(np.round(cost, 3) + tie)   # exakt: min Gesamt-Reise
     assignment = {tids[i]: slots[j] for i, j in zip(rows, cols)}
     sc = score(assignment, all_travel(assignment, team_venues, cities), teams, cities)
     obj = objective_from_weights(sc, PROFILES[profile])

@@ -6,6 +6,8 @@
   (`film/`).
 - Entfernt: altes Dashboard samt FIFA-Emblem und alle MLB-Reste. Sie bleiben in der
   Git-Historie, der MLB-Code lebt in TPakey/mlb. Die alte Adresse leitet auf die neue Seite.
+- Gleich gute Lösungen der ersten Fassung werden nach fester Regel entschieden, damit jedes
+  System dieselbe wählt (ganzes Turnier −8,3 % statt −8,4 %, Gruppenphase unverändert).
 - CI prüft Tests, Prüfsummen, kanonische Zahlen und ob `site/data.json` zum Code passt.
 
 ## 2026-12-26 — Ganzes Turnier, geprüft am echten Verlauf

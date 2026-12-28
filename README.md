@@ -79,10 +79,13 @@ bewertet wird am tatsächlichen Verlauf:
 | Plan | Gruppenphase | ganzes Turnier, erwartet | ganzes Turnier, **echt** | Gruppen mit Gegnern am selben Ort |
 |---|---:|---:|---:|---:|
 | FIFA (reale Camps) | 239.858 km | 450.252 km | 450.149 km | 0 |
-| Städte cap=3 (bisherige Headline) | −21,9 % | −11,7 % | −8,4 % | 11 |
+| Städte cap=3 (bisherige Headline) | −21,9 % | −11,8 % | −8,3 % ¹ | 11 |
 | Städte cap=3, Gruppengegner getrennt | −13,7 % | −4,8 % | −1,7 % | 0 |
 | Tausch der realen Camps, nur Gruppenphase | −16,3 % | −9,4 % | −8,1 % | 0 |
 | **Tausch der realen Camps, ganzes Turnier** | −14,5 % | **−10,7 %** | **−10,2 %** | 0 |
+
+¹ Für die Gruppenphase gibt es mehrere gleich gute Zuordnungen. Am ganzen echten Turnier
+ergeben sie in Stichproben −8,1 % bis −9,2 %; gezeigt ist eine nach fester Regel gewählte.
 
 **Tausch** heißt: dieselben realen Orte, gleich oft belegt, nur anders verteilt; die drei
 Gastgeber bleiben, wo sie waren. Das ist der fairste Vergleich, denn er braucht

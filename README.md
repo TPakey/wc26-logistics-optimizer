@@ -1,5 +1,7 @@
 # FIFA World Cup 2026 Logistics Optimizer
 
+![Karte aller Reisen der 48 Teams zwischen Quartier und Stadion](site/film/wm-breit-ende.jpg)
+
 Wo hätten die 48 Teams der WM 2026 wohnen sollen? Mit denselben Quartieren, nur anders
 verteilt, wären sie im ganzen echten Turnier **10,2 % weniger gereist** (450.149 → 404.253 km),
 geplant nur mit Wissen von vor dem Eröffnungsspiel. Details unter

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
@@ -94,7 +95,8 @@ def main():
     out, data = args.out, build()
     if args.check:
         diff = differences(json.loads(json.dumps(data)), json.loads(out.read_text()))
-        print("\n".join(diff[:20]) or f"{out} passt zum Code")
+        mark = "::error::" if os.environ.get("GITHUB_ACTIONS") else ""   # erscheint im GitHub-Lauf als Meldung
+        print(f"{mark}{len(diff)} Abweichungen: " + "; ".join(diff[:20]) if diff else f"{out} passt zum Code")
         raise SystemExit(bool(diff))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

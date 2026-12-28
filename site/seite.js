@@ -10,20 +10,32 @@ const proj = (() => { const r = d => d*Math.PI/180, R = 6.371, a = r(25), b = r(
 
 /* ---------- Eroeffnung ---------- */
 (() => {
-  const hero = $('#hero'), v = $('#film'), k = $('#knopf'); let lief = false, sicht = true, selbst = false;
+  const hero = $('#hero'), v = $('#film'), k = $('#knopf'), format = matchMedia('(max-aspect-ratio: 1/1)');
+  let dran = false, lief = false, aus = false, geduld = false, stockt = 0, sicht = true, selbst = false;
   const fertig = () => hero.classList.add('fertig');
   if (!html.classList.contains('anim')) { fertig(); k.hidden = true; return; }
-  const hoch = matchMedia('(max-aspect-ratio: 1/1)').matches; v.src = `film/wm-${hoch ? 'hoch' : 'breit'}.mp4`;
-  const text = () => k.textContent = v.ended ? 'Replay' : v.paused ? 'Resume' : 'Pause';
-  v.addEventListener('playing', () => { lief = true; hero.classList.add('film'); if (v.currentTime < 8.5) hero.classList.remove('fertig'); if (!sicht) { v.pause(); selbst = true; } text(); });
+  const name = () => `film/wm-${format.matches ? 'hoch' : 'breit'}`, passt = () => v.src.endsWith(name() + '.mp4');
+  const lade = () => { if (!passt()) { v.poster = name() + '-start.jpg'; v.src = name() + '.mp4'; } };
+  const text = () => { k.textContent = aus ? 'Play' : v.ended ? 'Replay' : v.paused && lief ? 'Resume' : 'Pause'; };
+  const standbild = () => { aus = true; v.pause(); hero.classList.remove('film'); hero.classList.add('still'); fertig(); text(); };   /* kein Film moeglich oder zu langsam: Schlussbild und Titel */
+  const start = () => { if (dran) return; dran = true; v.play().catch(standbild); setTimeout(() => { if (!lief) standbild(); }, 4000); };
+  v.addEventListener('canplaythrough', start);
+  v.addEventListener('suspend', () => { if (v.readyState < 4) start(); });   /* iPhones laden erst nach play() weiter */
+  setTimeout(() => { if (!dran) { dran = true; standbild(); } }, 4500);
+  v.addEventListener('playing', () => { if (aus) { v.pause(); return; } lief = true; hero.classList.add('film'); if (!sicht) { v.pause(); selbst = true; } text(); });
+  v.addEventListener('waiting', () => { if (lief && !geduld && v.currentTime < 8.5 && ++stockt >= 2) standbild(); });
   v.addEventListener('timeupdate', () => { if (v.currentTime > 8.5) fertig(); });
-  for (const e of ['pause', 'ended']) v.addEventListener(e, text);
-  v.addEventListener('ended', fertig);
-  const notfall = () => { if (!lief) { fertig(); k.textContent = 'Play'; } };
-  v.addEventListener('error', () => { notfall(); k.hidden = true; }); v.play().catch(notfall); setTimeout(notfall, 5000);
-  k.onclick = () => { if (v.ended || !lief) { hero.classList.remove('fertig'); v.currentTime = 0; v.play().catch(fertig); } else v.paused ? v.play() : v.pause(); };
-  /* ausser Sicht anhalten, zurueck im Bild weiter */
-  new IntersectionObserver(([e]) => { sicht = e.isIntersecting; if (!lief || v.ended) return; if (!e.isIntersecting && !v.paused) { v.pause(); selbst = true; } else if (e.isIntersecting && selbst) { v.play(); selbst = false; } }, {threshold: .15}).observe(hero);
+  v.addEventListener('pause', text);
+  v.addEventListener('ended', () => { fertig(); if (!passt()) hero.classList.add('still'); text(); });
+  v.addEventListener('error', () => { standbild(); k.hidden = true; });
+  format.addEventListener('change', () => { dran = true; standbild(); });   /* Geraet gedreht: das Bild im richtigen Format zeigen */
+  k.onclick = () => {
+    if (!dran) return start();
+    if (!v.ended && !aus) return v.paused ? v.play() : v.pause();
+    aus = false; geduld = true; lade(); hero.classList.remove('fertig', 'still'); v.currentTime = 0; v.play().catch(standbild);
+  };
+  new IntersectionObserver(([e]) => { sicht = e.isIntersecting; if (!lief || v.ended || aus) return; if (!sicht && !v.paused) { v.pause(); selbst = true; } else if (sicht && selbst) { v.play(); selbst = false; } }, {threshold: .15}).observe(hero);
+  lade();
 })();
 
 /* ---------- Farbblock-Baender ---------- */
@@ -52,13 +64,17 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
   const pfad = r => 'M' + r.map(([x, y]) => `${((x - x0)*Z).toFixed(1)} ${((-y - y0)*Z).toFixed(1)}`).join('L') + 'Z';
   const LAND = Object.entries({ca: '#5a211f', us: '#1f3470', mx: '#164a31'}).map(([l, f]) => `<path fill="${f}" stroke="#0c0c10" stroke-width="1.5" d="${K[l].map(pfad).join('')}"/>`).join('');
   const bogen = (a, b, s) => { const dx = b[0] - a[0], dy = b[1] - a[1]; return `M${a.map(v => v.toFixed(1))}Q${((a[0] + b[0])/2 + dy*s).toFixed(1)} ${((a[1] + b[1])/2 - dx*s).toFixed(1)} ${b.map(v => v.toFixed(1))}`; };
-  function schild(p, text, belegt) {                    /* Beschriftung, die niemanden ueberdeckt */
-    const w = text.length*7.5*F + 6, B = S.viewBox.baseVal;
-    for (const weit of [0, 16, 32, 50]) for (const [dx, dy, an] of [[11 + weit, 5, 0], [-11 - weit, 5, 1], [0, -13 - weit, .5], [0, 10 + 14*F + weit, .5], [11 + weit*.7, 8 + 13*F + weit*.7, 0], [-11 - weit*.7, 8 + 13*F + weit*.7, 1], [11 + weit*.7, -11 - weit*.7, 0], [-11 - weit*.7, -11 - weit*.7, 1]]) {
-      const l = p[0] + dx - w*an, r = {l, r: l + w, o: p[1] + dy - 13*F, u: p[1] + dy + 4};
-      if (r.l < 2 || r.r > B.width - 2 || r.o < 2 || r.u > B.height - 2 || belegt.some(q => r.l < q.r && r.r > q.l && r.o < q.u && r.u > q.o)) continue;
-      belegt.push(r); return `${weit ? `<path d="M${p}L${p[0] + dx*.85} ${p[1] + dy*.85}" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>` : ''}<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" text-anchor="${['start', 'middle', 'end'][an*2]}">${text}</text>`;
-    } return '';
+  function schild(p, texte, belegt, muss) {             /* Beschriftung, die niemanden ueberdeckt; muss: notfalls die Stelle mit der kleinsten Ueberdeckung */
+    const B = S.viewBox.baseVal; let best = null;
+    for (const text of texte) for (const weit of [0, 16, 32, 50, 75, 105]) for (const [dx, dy, an] of [[11 + weit, 5, 0], [-11 - weit, 5, 1], [0, -13 - weit, .5], [0, 10 + 14*F + weit, .5], [11 + weit*.7, 8 + 13*F + weit*.7, 0], [-11 - weit*.7, 8 + 13*F + weit*.7, 1], [11 + weit*.7, -11 - weit*.7, 0], [-11 - weit*.7, -11 - weit*.7, 1]]) {
+      const w = text.length*7.5*F + 6, l = p[0] + dx - w*an, r = {l, r: l + w, o: p[1] + dy - 13*F, u: p[1] + dy + 4};
+      if (r.l < 2 || r.r > B.width - 2 || r.o < 2 || r.u > B.height - 2) continue;
+      const zu = belegt.reduce((x, q) => x + Math.max(0, Math.min(r.r, q.r) - Math.max(r.l, q.l))*Math.max(0, Math.min(r.u, q.u) - Math.max(r.o, q.o)), 0);
+      if (!best || zu < best.zu) best = {zu, r, text, weit, dx, dy, an}; if (!zu) break;
+    }
+    if (!best || (best.zu && !muss)) return '';
+    const {r, text, weit, dx, dy, an} = best; belegt.push(r);
+    return `${weit ? `<path d="M${p}L${p[0] + dx*.85} ${p[1] + dy*.85}" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>` : ''}<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" text-anchor="${['start', 'middle', 'end'][an*2]}">${text}</text>`;
   }
   let jetzt, F = 1;
   function waehle(id) {
@@ -76,12 +92,12 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
     P.forEach((p, i) => { if (i || !gleich) s += `<rect x="${p[0] - 7}" y="${p[1] - 7}" width="14" height="14" rx="3" fill="${i ? '#8FE8D9' : '#FF5A2C'}" stroke="#0c0c10" stroke-width="2"/>`; });
     const nah = v => P.some(q => Math.hypot(q[0] - xy(D.venues[v])[0], q[1] - xy(D.venues[v])[1]) < 14);
     for (const v of orte) if (nah(v)) { const p = xy(D.venues[v]); s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#0c0c10" stroke-width="1.5"/>`; }
-    P.forEach((p, i) => { if (i || !gleich) s += schild(p, camps[i].name, belegt); });
-    for (const v of orte) { const p = xy(D.venues[v]); const n = D.venues[v].name.replace(/ Bay Area| Area/, ''); if (!nah(v) || !camps.some(c => c.name.startsWith(n))) s += schild(p, n, belegt); }
+    P.forEach((p, i) => { if (i || !gleich) s += schild(p, [camps[i].name, camps[i].name.replace(/, .*/, '').split('/').pop()], belegt, true); });
+    for (const v of orte) { const p = xy(D.venues[v]); const n = D.venues[v].name.replace(/ Bay Area| Area/, ''); if (!nah(v) || !camps.some(c => c.name.startsWith(n))) s += schild(p, [n, n.split('/')[0]], belegt); }
     S.innerHTML = s;
     if (html.classList.contains('anim')) S.querySelectorAll('.weg').forEach((w, i) => { if (!w.hasAttribute('stroke-dasharray')) { const l = w.getTotalLength(); w.animate([{strokeDasharray: l, strokeDashoffset: l}, {strokeDasharray: l, strokeDashoffset: 0}], {duration: 700, delay: i*30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'}); } else w.animate([{opacity: 0}, {opacity: 1}], {duration: 400}); });
     const runde = {GROUP: '', R32: 'Round of 32 ', R16: 'Round of 16 ', QF: 'Quarter-final ', SF: 'Semi-final ', '3RD': 'Third place ', FINAL: 'Final '};
-    $('#spiele').innerHTML = (gleich ? '' : '<li class="kopfz"><span>Date</span><span>Match</span><span>actual, better</span></li>') + t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('en-US', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}vs ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s><span class="sr">actual camp </span>${nf.format(Math.round(k[0]))}</s> <b><span class="sr">better camp </span>${km(k[1])}</b>`}</span></li>`).join('');
+    $('#spiele').innerHTML = (gleich ? '' : '<li class="kopfz"><span>Date</span><span>Match</span><span>real, better</span></li>') + t.spiele.map(({g, k, gegner}) => `<li><span>${new Date(g.date + 'T12:00').toLocaleDateString('en-US', {day: 'numeric', month: 'short'})}</span><span>${runde[g.round]}vs ${T[gegner].name} in ${D.venues[g.venue].name}</span><span>${gleich ? km(k[0]) : `<s><span class="sr">real camp </span>${nf.format(Math.round(k[0]))}</s> <b><span class="sr">better camp </span>${km(k[1])}</b>`}</span></li>`).join('');
     document.querySelectorAll('[data-t]').forEach(e => { const an = e.dataset.t === id; e.classList.toggle('an', an); const b = e.matches('button') ? e : e.querySelector('button'); b.setAttribute('aria-pressed', an); b.tabIndex = an ? 0 : -1; });
     const box = $('.tblbox'), z = $('#tabelle tr.an'); if (z.offsetTop < box.scrollTop + 60 || z.offsetTop + z.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = z.offsetTop - 110;
     lies(id);
@@ -113,12 +129,12 @@ Promise.all(['data.json', 'karte.json'].map(f => fetch(f).then(r => { if (!r.ok)
   const V = $('#verteilung'); V.setAttribute('viewBox', `-14 -34 ${B + 28} ${Y + 66}`); V.setAttribute('aria-label', `Distribution of savings, real tournament at ${pct(plan.actual_total_pct)}`);
   let s = ''; for (let i = a; i < z; i++) { const y = h[i]/max*Y, drin = plan.actual_total_pct >= E[i] && plan.actual_total_pct < E[i + 1]; s += `<rect x="${(i - a)*bw + 1}" y="${Y - y}" width="${bw - 2}" height="${y}" rx="2" fill="${drin ? '#8FE8D9' : '#6d5fd0'}"/>`; }
   for (let v = Math.ceil(E[a]/3)*3; v <= E[z]; v += 3) s += `<text x="${X(v)}" y="${Y + 20}" text-anchor="middle">${String(v).replace('-', '−')}%</text>`;
-  s += `<text class="hier" x="${hier + 14}" y="-16">${innerWidth <= 640 ? 'Actual' : 'Real tournament'}: ${pct(plan.actual_total_pct)}</text><path d="M${hier} -28V${Y}" stroke="#fff" stroke-width="2"/>`; V.innerHTML = s;
+  s += `<text class="hier" x="${hier + 14}" y="-16">${innerWidth <= 640 ? 'Real' : 'Real tournament'}: ${pct(plan.actual_total_pct)}</text><path d="M${hier} -28V${Y}" stroke="#fff" stroke-width="2"/>`; V.innerHTML = s;
 
   /* je Liste ein Tab-Halt, Pfeiltasten wandern */
   for (const [feld, vor, rueck] of [['#tabelle', 'ArrowDown', 'ArrowUp'], ['#balken', 'ArrowRight', 'ArrowLeft']]) $(feld).addEventListener('keydown', e => {
     const alle = [...$(feld).querySelectorAll('button')], i = alle.indexOf(document.activeElement); if (i < 0 || ![vor, rueck, 'Home', 'End'].includes(e.key)) return;
-    e.preventDefault(); alle[e.key === 'Home' ? 0 : e.key === 'End' ? alle.length - 1 : Math.max(0, Math.min(alle.length - 1, i + (e.key === vor ? 1 : -1)))].focus();
+    e.preventDefault(); alle[e.key === 'Home' ? 0 : e.key === 'End' ? alle.length - 1 : Math.max(0, Math.min(alle.length - 1, i + (e.key === vor ? 1 : -1)))].focus(); alle.forEach(b => b.tabIndex = b === document.activeElement ? 0 : -1);
   });
   let b0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== b0) { b0 = innerWidth; waehle(jetzt); } });
   waehle(rang[0]);
